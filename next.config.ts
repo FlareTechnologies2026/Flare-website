@@ -3,8 +3,6 @@ import type { NextConfig } from 'next'
 const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
-<<<<<<< HEAD
-=======
   async redirects() {
     return [
       { source: '/home', destination: '/', permanent: true },
@@ -19,7 +17,6 @@ const config: NextConfig = {
       { source: '/portfolio/', destination: '/case-studies', permanent: true },
     ]
   },
->>>>>>> googlesc
 }
 
 export default config
