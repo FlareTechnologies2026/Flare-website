@@ -1,6 +1,6 @@
 'use client'
 
-const BOOKING_URL = 'https://koalendar.com/e/strategy-call-43'
+const BOOKING_URL = 'https://calendly.com/flaregraphicsdigit/30min'
 
 export default function CalendlyButton() {
   return (

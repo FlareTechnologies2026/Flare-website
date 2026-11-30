@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+wimport { supabase } from './supabase'
 
 export type ContentBlock =
   | { type: 'section'; heading: string; body: string }
