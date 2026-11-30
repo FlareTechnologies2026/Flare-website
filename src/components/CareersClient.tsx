@@ -237,14 +237,28 @@ function ApplyModal({ vacancy, onClose }: ApplyModalProps) {
 }
 
 // ── Vacancy Card ───────────────────────────────────────────────────────────────
+function slugify(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+}
+
 function VacancyCard({ v, onApply }: { v: Vacancy; onApply: (v: Vacancy) => void }) {
   const tagColour = TYPE_COLOURS[v.type] || '#8A95A3'
   const [expanded, setExpanded] = useState(false)
+  const slug = slugify(v.title)
+  const cardRef = useRef<HTMLElement>(null)
+
+  // Auto-expand and scroll if URL hash matches this card
+  React.useEffect(() => {
+    if (window.location.hash === `#${slug}`) {
+      setExpanded(true)
+      setTimeout(() => cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
+    }
+  }, [slug])
 
   const hasDetails = v.responsibilities || v.qualifications || v.nice_to_have || v.benefits
 
   return (
-    <article className="vacancy-card">
+    <article className="vacancy-card" id={slug} ref={cardRef}>
       <div className="vacancy-card-header">
         <div>
           <h3 className="vacancy-title">{v.title}</h3>
