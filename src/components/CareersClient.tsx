@@ -257,11 +257,41 @@ function VacancyCard({ v, onApply }: { v: Vacancy; onApply: (v: Vacancy) => void
 
   const hasDetails = v.responsibilities || v.qualifications || v.nice_to_have || v.benefits
 
+  const [copied, setCopied] = useState(false)
+
+  const copyLink = () => {
+    const url = `${window.location.origin}/careers#${slug}`
+    navigator.clipboard.writeText(url).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
+
   return (
     <article className="vacancy-card" id={slug} ref={cardRef}>
       <div className="vacancy-card-header">
         <div>
-          <h3 className="vacancy-title">{v.title}</h3>
+          <h3 className="vacancy-title">
+            {v.title}
+            <button
+              onClick={copyLink}
+              title="Copy link to this role"
+              type="button"
+              style={{
+                marginLeft: '10px',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '14px',
+                color: copied ? '#14B6BF' : '#8A95A3',
+                verticalAlign: 'middle',
+                padding: '0 4px',
+              }}
+              aria-label="Copy link to this role"
+            >
+              {copied ? '✓ Copied!' : '🔗'}
+            </button>
+          </h3>
           <div className="vacancy-meta">
             {v.department && <span className="vacancy-dept">{v.department}</span>}
             {v.location && (
