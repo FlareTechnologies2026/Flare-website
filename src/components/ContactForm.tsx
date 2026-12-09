@@ -3,7 +3,10 @@ import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
 declare global {
-  interface Window { dataLayer?: Record<string, unknown>[] }
+  interface Window {
+    dataLayer?: Record<string, unknown>[]
+    gtag?: (...args: unknown[]) => void
+  }
 }
 
 const EMAIL ='marketing@flaretechnologies.in'
@@ -46,6 +49,13 @@ export default function ContactForm() {
       // Conversion event for Google Tag Manager. No personal data is sent.
       window.dataLayer = window.dataLayer || []
       window.dataLayer.push({ event: 'contact_form_submit', form_service: String(data.get('service') || '') })
+      // GA4 generate_lead event
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+          event_category: 'contact_form',
+          form_service: String(data.get('service') || ''),
+        })
+      }
       form.reset()
       router.push('/thank-you')
     } catch {
@@ -59,8 +69,8 @@ export default function ContactForm() {
         <h1>Book a strategy call.</h1>
         <p className="lead">Tell us about your business and what you want to grow. In 30 minutes we will look at your current pipeline, tell you which plan fits, and send a written proposal within two working days.</p>
         <ul className="contact-list">
-          <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-          <li><span>WhatsApp</span><a href={WHATSAPP}>WhatsApp</a>{' / '}<a href={`tel:+917899104311`}>{PHONE}</a></li>
+          <li><span>Email</span><a href={`mailto:${EMAIL}`} onClick={() => window.gtag?.('event', 'click_email', { event_category: 'contact' })}>{EMAIL}</a></li>
+          <li><span>WhatsApp</span><a href={WHATSAPP} onClick={() => window.gtag?.('event', 'click_whatsapp', { event_category: 'contact' })}>WhatsApp</a>{' / '}<a href={`tel:+917899104311`} onClick={() => window.gtag?.('event', 'click_call', { event_category: 'contact' })}>{PHONE}</a></li>
           <li><span>LinkedIn</span><a href={LINKEDIN} rel="noopener">Flare Technologies</a></li>
           <li><span>Location</span><span>Bengaluru, India</span></li>
         </ul>

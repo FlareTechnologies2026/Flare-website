@@ -1315,32 +1315,43 @@ PAGES.push(
     kind: 'service',
     keyword: 'lead generation company dubai',
     title: 'B2B Lead Generation Company in Dubai & UAE | Flare',
-    desc: 'B2B lead generation in Dubai and the UAE: verified decision-maker lists, LinkedIn and email outreach, and a sales team that books your meetings.',
+    desc: 'B2B lead generation company in Dubai: verified decision-maker lists, LinkedIn and email outreach, and a dedicated sales team that books qualified meetings across the UAE and GCC.',
     h1: 'B2B lead generation company in Dubai.',
-    lead: 'The UAE is a relationship market: buyers want to know who you are before they take a call. We combine targeted LinkedIn and email outreach with credible profiles, local proof and a sales team that follows up, so meetings in Dubai, Abu Dhabi and across the GCC become a steady flow.',
-    includes: ['ICP research', 'Decision-maker lists', 'LinkedIn, email and phone outreach', 'Ads where they fit', 'Website, SEO and AI-search fixes', 'Meetings booked by our team'],
+    lead: 'The UAE is a relationship market. Buyers in Dubai, Abu Dhabi and across the GCC want to know who you are before they take a meeting. We combine verified decision-maker lists, LinkedIn and email outreach, and a sales team that follows up in UAE working hours — so qualified meetings land in your calendar consistently.',
+    includes: ['ICP research for UAE market', 'Verified decision-maker lists', 'LinkedIn, email and phone outreach', 'Google and Meta ads', 'Website, SEO and AI-search fixes', 'Meetings booked by our sales team'],
     area: 'AE',
     sections: [
-      ['How we generate leads in the UAE', `1. **ICP interview:** which UAE sectors, free zones and roles buy from you.
-2. **Lists:** decision-makers in Dubai, Abu Dhabi and the wider GCC, verified before use.
-3. **Profiles:** LinkedIn and website updated for UAE buyers.
-4. **Outreach:** LinkedIn, email and phone follow-up in UAE working hours.
-5. **Meetings:** booked in your calendar, in person or online.`],
-      ['UAE experience', `Flare works with UAE companies in construction, fintech, financial services and technology.`],
-      ['What works with UAE buyers', `- **Credibility first:** a complete LinkedIn profile, a UAE-relevant website and local proof before outreach starts
-- **Personal follow-up:** UAE buyers often prefer a call or WhatsApp after the first message
-- **Patience with timing:** we plan around Ramadan, summer and major events such as GITEX when decision-makers are busy
-- **Clear next steps:** a specific meeting time, online or in person, rather than an open-ended "let's connect"`],
-      ['Who we help in the UAE', `- Companies in Dubai and Abu Dhabi that need a steady flow of B2B meetings
-- Indian, US and European companies entering the UAE and GCC
-- Free zone businesses selling across the region`],
+      ['How we generate B2B leads in Dubai', `1. **ICP interview:** we map which UAE sectors, free zones, company sizes and roles are most likely to buy from you.
+2. **Verified lists:** we build decision-maker lists across Dubai, Abu Dhabi, Sharjah and the wider GCC — email, LinkedIn and phone, verified before use.
+3. **Profile and website:** we update your LinkedIn profile and website to build credibility with UAE buyers before outreach starts.
+4. **Outreach:** personalised LinkedIn messages, emails and phone follow-up, run during UAE working hours.
+5. **Meetings:** qualified calls booked directly into your calendar — online or in person.`],
+      ['Industries we target in Dubai', `We run B2B lead generation campaigns for companies in:
+- Construction, fit-out and real estate
+- Fintech, financial services and banking technology
+- Logistics, freight and supply chain
+- SaaS and enterprise software
+- Professional services and consulting
+- Manufacturing and industrial equipment`],
+      ['What works with UAE buyers', `- **Credibility before outreach:** UAE buyers check your LinkedIn profile and website before they respond. We fix these first.
+- **WhatsApp and phone follow-up:** many UAE decision-makers prefer a WhatsApp message or call after the first LinkedIn or email touch.
+- **Timing awareness:** we plan campaigns around Ramadan, summer and major events like GITEX and Cityscape.
+- **Local proof:** case studies, client logos and testimonials from UAE or GCC clients improve reply rates significantly.
+- **Specific ask:** a clear meeting invitation with a date and time converts far better than an open-ended "let's connect".`],
+      ['Companies entering the UAE market', `Many of our clients are based in India, the US or Europe and use Flare to open the UAE and GCC market. We handle the full process — market research, list building, outreach and meeting booking — so you can close from wherever you are.`],
+      ['Who we help', `- UAE-based companies that need a steady pipeline of B2B meetings
+- Indian companies expanding into the UAE and GCC
+- US and European firms entering the Middle East
+- Free zone businesses selling B2B across the region`],
     ],
     faqs: [
-      ['Do you work with companies outside the UAE that want UAE clients?', 'Yes. Many clients are based in India, the US or Europe and use us to open the UAE market.'],
-      ['Which sectors do you target in the UAE?', 'Construction, real estate, energy, fintech, logistics, technology and professional services are the most common.'],
-      ['Do you follow UAE working days?', 'Yes. Outreach and follow-up run on UAE working days and hours.'],
+      ['Do you work with companies outside the UAE that want UAE clients?', 'Yes. Many clients are based in India, the US or Europe and use us to open the UAE market. We handle outreach in UAE working hours on their behalf.'],
+      ['Which sectors do you target in the UAE?', 'Construction, real estate, fintech, logistics, technology, professional services and manufacturing are the most common. We can target any B2B sector where decision-makers are reachable on LinkedIn.'],
+      ['Do you follow UAE working days?', 'Yes. All outreach and follow-up runs on UAE working days, Sunday to Thursday, during local business hours.'],
+      ['How long before we see meetings?', 'The first two to three weeks cover research, list building and profile updates. Outreach starts after that. First meetings typically follow within four to six weeks of outreach starting.'],
+      ['Do you use WhatsApp for outreach?', 'Where appropriate and compliant, yes. UAE buyers frequently respond faster on WhatsApp than email.'],
     ],
-    related: ['b2b-lead-generation-agency', 'appointment-setting'],
+    related: ['b2b-lead-generation-agency', 'appointment-setting', 'linkedin-lead-generation'],
   },
   {
     slug: 'dubai/b2b-marketing-agency',
@@ -1348,70 +1359,124 @@ PAGES.push(
     kind: 'service',
     keyword: 'b2b marketing agency dubai',
     title: 'B2B Marketing Agency in Dubai & UAE | Flare Technologies',
-    desc: 'B2B marketing in Dubai: LinkedIn, SEO, ads, content and outreach run as one growth system for UAE companies and those entering the UAE.',
+    desc: 'B2B marketing agency in Dubai: LinkedIn outreach, SEO, Google and Meta ads, content and a sales team — run as one growth system for UAE companies and those entering the region.',
     h1: 'B2B marketing agency in Dubai.',
-    lead: 'We run B2B marketing for companies in Dubai and the UAE, and for companies entering the region. One team handles LinkedIn, SEO and AI search, ads, content and outreach, with a sales team that turns interest into meetings.',
-    includes: ['ICP research', 'Decision-maker lists', 'LinkedIn, email and phone outreach', 'Ads where they fit', 'Website, SEO and AI-search fixes', 'Meetings booked by our team'],
+    lead: 'Most B2B companies in Dubai run marketing and sales as separate efforts. Leads go cold between teams and no one owns the full journey from first touch to booked meeting. Flare runs the whole system — LinkedIn, SEO, ads, content and outreach — with a sales team that converts interest into meetings.',
+    includes: ['ICP research and targeting', 'LinkedIn outreach and company page management', 'SEO, AEO and GEO', 'Google, Meta and LinkedIn ads', 'Content and founder branding', 'Sales team that books meetings'],
     area: 'AE',
     sections: [
-      ['What we run for UAE companies', `- LinkedIn company pages, founder branding and LinkedIn ads
-- SEO, AEO and GEO for UAE search and AI assistants
-- Google and Meta campaigns for the UAE market
-- Lead generation and appointment setting
-- Websites and apps from our Custom Development team`],
+      ['What a UAE growth system looks like', `**Visibility:** your company shows up when UAE buyers search on Google, ask ChatGPT, or scroll LinkedIn.
+**Outreach:** we reach decision-makers directly — personalised LinkedIn messages, emails and calls during UAE working hours.
+**Conversion:** our sales team handles replies and books qualified meetings into your calendar.
+**Reporting:** one dashboard shows pipeline, meetings booked and cost per lead.`],
+      ['Channels we run for Dubai companies', `- **LinkedIn:** company page, founder personal brand, Sales Navigator outreach and LinkedIn Ads
+- **SEO and AI search:** technical fixes, keyword-led content and schema so Google and ChatGPT recommend you
+- **Google Ads:** search and Performance Max for UAE buyers with high intent
+- **Meta Ads:** awareness and lead generation for LinkedIn-hard-to-reach segments
+- **Email outreach:** personalised sequences to verified decision-maker lists
+- **Content:** case studies, articles and social posts that build credibility with UAE buyers`],
+      ['Why one team outperforms separate vendors', `When your SEO agency, ads agency and sales team don't talk, the same buyer sees unconnected messages. We brief every channel on the same ICP, messaging and offer — so a buyer who sees your LinkedIn post, then your Google ad, then receives an outreach message gets a consistent story at every step.`],
+      ['UAE market knowledge', `We work with companies selling into construction, real estate, fintech, logistics, SaaS and professional services across Dubai, Abu Dhabi, Sharjah and the wider GCC. We plan campaigns around UAE working days, Ramadan, summer and major events like GITEX.`],
     ],
     faqs: [
-      ['Do you have experience in the UAE?', 'Yes. We work with UAE clients in construction, fintech, financial services and technology.'],
-      ['Can you market in Arabic?', 'We create English-first B2B campaigns and work with Arabic translators where campaigns need it.'],
+      ['Do you have experience in the UAE?', 'Yes. We work with UAE clients in construction, fintech, financial services and technology, and we help Indian, US and European companies enter the UAE market.'],
+      ['Can you market in Arabic?', 'We build English-first B2B campaigns, which is standard for most B2B categories in the UAE. Where Arabic content is needed, we work with professional translators.'],
+      ['Do I need to run ads?', 'No. Many clients start with LinkedIn outreach and SEO only, with no ad spend. Ads are added when the offer and targeting are proven.'],
+      ['What is the minimum commitment?', 'We work on three-month engagements so there is enough time to build the system, run outreach and show results.'],
     ],
-    related: ['india/b2b-lead-generation-company', 'linkedin-marketing-agency', 'seo-aeo-geo', 'growth-system'],
+    related: ['b2b-lead-generation-agency', 'linkedin-marketing-agency', 'seo-aeo-geo', 'growth-system'],
   },
   {
     slug: 'dubai/seo-agency',
     nav_group: 'Locations',
     kind: 'service',
     keyword: 'seo agency dubai',
-    title: 'SEO Agency in Dubai | SEO, AEO & GEO for UAE | Flare',
-    desc: 'SEO in Dubai for B2B companies: technical fixes, content and AI-search optimisation so Google and ChatGPT recommend you in the UAE.',
+    title: 'SEO Agency in Dubai | SEO, AEO & GEO for UAE Businesses | Flare',
+    desc: 'SEO agency in Dubai for B2B companies: technical fixes, UAE keyword strategy, content and AI-search optimisation so Google and ChatGPT recommend you to UAE buyers.',
     h1: 'SEO agency in Dubai.',
-    lead: 'We help UAE businesses get found on Google and in AI assistants like ChatGPT. That means fixing how your site is built, planning one search phrase per page, and publishing content that answers what UAE buyers ask.',
-    includes: ['ICP research', 'Decision-maker lists', 'LinkedIn, email and phone outreach', 'Ads where they fit', 'Website, SEO and AI-search fixes', 'Meetings booked by our team'],
+    lead: 'Most UAE business websites look fine to people but are nearly invisible to Google and AI assistants. We fix how your site is built, map one keyword to each page, and publish content that answers what your UAE buyers search for — so you rank on Google and get recommended by ChatGPT, Gemini and Perplexity.',
+    includes: ['Technical SEO audit and fixes', 'UAE keyword research', 'On-page optimisation', 'Content and FAQ writing', 'Google Business Profile', 'AI-search (AEO and GEO) optimisation', 'Monthly ranking report'],
     area: 'AE',
     sections: [
-      ['What Dubai SEO covers', `- Technical audit and fixes so every page is readable by Google and AI crawlers
-- UAE keyword plan by service and emirate
-- Google Business Profile and local citations
-- Content and FAQs written for UAE buyers
-- Monthly ranking and AI-visibility reporting`],
+      ['What Dubai SEO covers', `**Technical SEO:** we fix rendering, page speed, canonicals, sitemaps, structured data and crawl errors so Google can fully read every page.
+
+**UAE keyword strategy:** one target keyword per page, chosen for what Dubai and UAE buyers actually search. We cover emirate-level terms (Dubai, Abu Dhabi, Sharjah), service terms and industry terms.
+
+**On-page SEO:** titles, meta descriptions, headings, internal links and schema markup rewritten for UAE search intent.
+
+**Content:** service pages, comparison pages, location pages and FAQ articles that answer specific buyer questions and rank for long-tail UAE searches.
+
+**Local SEO:** Google Business Profile, UAE directory listings and local citations for companies with a UAE address.
+
+**AI-search (AEO and GEO):** structured content and schema so ChatGPT, Gemini and Perplexity can read, trust and cite your business when UAE buyers ask AI assistants for recommendations.`],
+      ['High-value keywords we target for UAE companies', `Examples of search phrases we build pages around:
+- "b2b lead generation company dubai"
+- "crm software uae"
+- "erp implementation dubai"
+- "digital marketing agency abu dhabi"
+- "mobile app development company uae"
+- "logistics software dubai"
+- "it company dubai"
+- "b2b saas uae"
+
+Each client gets a custom keyword plan based on their services, target industries and competition level.`],
+      ['Why UAE SEO is different', `- **English and Arabic:** most B2B decisions in the UAE are made in English, but localised Arabic content can capture additional search volume in some categories.
+- **Free zone and emirate targeting:** buyers often search for services within specific emirates or free zones (DIFC, JAFZA, ADGM).
+- **AI-assistant visibility:** UAE professionals increasingly ask ChatGPT and Gemini for vendor recommendations. Without structured content and schema, your business is invisible to these searches.
+- **Competition:** SEO competition in Dubai is growing fast. The earlier you build authority, the harder it is for competitors to overtake you.`],
+      ['What a first month looks like', `1. Week 1: technical audit and AI-visibility baseline across 20 to 30 buyer questions.
+2. Week 2: UAE keyword plan with one search phrase mapped to each page.
+3. Week 3: technical fixes, schema markup and on-page rewrites published.
+4. Week 4: first content pieces published; baseline ranking report delivered.`],
     ],
     faqs: [
-      ['How long does SEO take in Dubai?', 'Technical fixes help within weeks. New pages usually take three to six months to reach steady rankings.'],
-      ['Do you do local SEO for Google Maps?', 'Yes. Google Business Profile and local citations are part of every UAE SEO plan.'],
+      ['How long does SEO take in Dubai?', 'Technical fixes help within weeks. New pages typically reach steady rankings in three to six months, depending on competition in your category.'],
+      ['Do you do local SEO for Google Maps?', 'Yes. Google Business Profile optimisation and UAE local citations are included in every SEO plan for companies with a UAE address or presence.'],
+      ['What is AEO and GEO?', 'AEO (answer engine optimisation) shapes your content so Google answer boxes and AI Overviews use it. GEO (generative engine optimisation) makes AI assistants like ChatGPT and Gemini understand and cite your business. Both are part of our UAE SEO work.'],
+      ['Can you fix a site built on a no-code platform?', 'Yes. Many UAE business sites are built on platforms that send Google an almost empty page. We set up pre-rendering or rebuild key pages so they are fully readable without JavaScript.'],
+      ['Do I need to blog?', 'Not necessarily. For most B2B companies, well-written service and location pages outperform a blog. We add content only where it targets a real search phrase.'],
     ],
-    related: ['seo-aeo-geo', 'custom-development/web-development'],
+    related: ['seo-aeo-geo', 'custom-development/web-development', 'b2b-technical-marketing'],
   },
   {
     slug: 'dubai/software-development-company',
     nav_group: 'Locations',
     kind: 'service',
     keyword: 'software development company dubai',
-    title: 'Software Development Company in Dubai & UAE | Flare',
-    desc: 'Custom software, mobile apps, MVPs, ERP and AI automation for UAE businesses, built by a team with 7 years of experience and 19 products shipped.',
+    title: 'Software Development Company in Dubai & UAE | Flare Technologies',
+    desc: 'Custom software development for Dubai and UAE businesses: web apps, mobile apps, MVPs, ERP systems and AI automation. 7 years experience, 19 products shipped.',
     h1: 'Software development company for Dubai and the UAE.',
-    lead: 'Flare\'s Custom Development team builds web apps, mobile apps, MVPs, ERP systems and AI automation for UAE businesses. Our engineering team is based in Bengaluru, with project management in UAE working hours.',
-    includes: ['ICP research', 'Decision-maker lists', 'LinkedIn, email and phone outreach', 'Ads where they fit', 'Website, SEO and AI-search fixes', 'Meetings booked by our team'],
+    lead: 'Flare builds custom software for UAE businesses — web platforms, mobile apps, MVPs, ERP systems and AI automation. Our engineering team is based in Bengaluru with seven years of experience and 19 shipped products. We manage projects in UAE working hours so you stay in control from Dubai or anywhere in the GCC.',
+    includes: ['Custom web platforms and portals', 'Android and iOS apps', 'MVP development', 'ERP implementation and custom ERP', 'AI automation and chatbots', 'UI/UX design', 'Cloud and DevOps'],
     area: 'AE',
     sections: [
-      ['What we build for UAE clients', `- Custom web platforms and portals
-- Android and iOS apps
-- MVPs for UAE founders
-- ERP implementation and custom ERP
-- AI chatbots and workflow automation`],
-      ['Proof', `Our team has 7 years of experience and has shipped 19 products, including a B2B beverage ordering app for Coca-Cola. [See the work](/custom-development/work/).`],
+      ['What we build for UAE clients', `**Web platforms and portals:** B2B portals, client dashboards, internal tools and marketplace platforms built for scale.
+
+**Mobile apps:** Android and iOS apps for UAE consumer brands, B2B field teams and enterprise clients.
+
+**MVPs:** fast, lean first versions for UAE founders and regional startups who need to test an idea before raising or scaling.
+
+**ERP systems:** custom ERP and implementations of leading ERP platforms for construction, logistics, manufacturing and trading companies in the UAE.
+
+**AI automation:** chatbots, workflow automation and AI integrations that reduce manual work for UAE operations teams.`],
+      ['How we work with UAE clients', `- Project management runs in UAE working hours (Sunday to Thursday)
+- Weekly video calls and async updates via your preferred channel
+- Code delivered to your repository from day one — you always own everything
+- Fixed-scope engagements with clear milestones, or retainer-based for ongoing work`],
+      ['Proof', `Our team has shipped 19 products over seven years, including a B2B beverage ordering platform for Coca-Cola and an AI-powered sales tool for a US SaaS company. [See the work](/custom-development/work/).`],
+      ['Industries we build for in the UAE', `- Construction, real estate and fit-out
+- Logistics, freight and supply chain
+- Fintech and financial services
+- Trading and distribution
+- Healthcare and professional services
+- SaaS and AI startups`],
     ],
     faqs: [
-      ['Are you based in Dubai?', 'Our engineering team is in Bengaluru, India. We work with UAE clients remotely, during UAE working hours.'],
-      ['Who owns the code?', 'You do, on final payment.'],
+      ['Are you based in Dubai?', 'Our engineering team is in Bengaluru, India. We work with UAE clients fully remotely, managing projects during UAE working hours (Sunday to Thursday).'],
+      ['Who owns the code?', 'You do, on final payment. We deliver all source code and assets to your repository.'],
+      ['Can you work with our existing tech stack?', 'Yes. We work across React, Next.js, Node.js, Python, React Native, Flutter and most major cloud platforms. Tell us what you have and we will advise on the best approach.'],
+      ['How long does a typical project take?', 'MVPs typically take six to twelve weeks. Larger platforms and ERP projects run three to six months. We give a detailed timeline after the scoping call.'],
+      ['Do you offer post-launch support?', 'Yes. We offer monthly care plans covering hosting, monitoring, bug fixes and feature updates.'],
     ],
     related: ['custom-development', 'custom-development/erp-implementation', 'custom-development/mobile-app-development'],
   },

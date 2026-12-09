@@ -1,5 +1,9 @@
 'use client'
 
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
+
 const BOOKING_URL = 'https://calendly.com/flaregraphicsdigit/30min'
 
 export default function CalendlyButton() {
@@ -9,6 +13,7 @@ export default function CalendlyButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Book a strategy call"
+      onClick={() => window.gtag?.('event', 'click_booking', { event_category: 'contact' })}
       style={{
         position: 'fixed',
         bottom: '28px',

@@ -47,11 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             title="Google Tag Manager"
           />
         </noscript>
-        <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
-        <Script id="google-tag" strategy="afterInteractive">
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-91M2M9XNL2" strategy="afterInteractive" />
+        <Script id="ga4-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+gtag('config', 'G-91M2M9XNL2', { send_page_view: true });`}
         </Script>
         <a className="skip" href="#main">Skip to content</a>
         <ScrollProgress />
