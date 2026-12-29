@@ -34,7 +34,8 @@ const plans = [
   },
 ]
 
-const industries = ['B2B SaaS & AI','Cybersecurity','Fintech & remittance','Construction & interiors','Real estate','Manufacturing','Trade & logistics','Food & FMCG','Beauty & wellness','Consumer apps']
+import LogoMarquee from '@/components/LogoMarquee'
+  const industries = ['B2B SaaS & AI','Cybersecurity','Fintech & remittance','Construction & interiors','Real estate','Manufacturing','Trade & logistics','Food & FMCG','Beauty & wellness','Consumer apps']
 
 // First FAQ open by default — moved "What does Flare do?" to top and marked open
 const homeFaqs: [string, string][] = [
@@ -99,6 +100,7 @@ export default function HomePage() {
       </section>
 
       {/* ── INDUSTRIES MARQUEE ── */}
+<LogoMarquee />
       <section className="marquee-band" aria-label="Industries we have worked in">
         <div className="marquee">
           <ul>{marquee}</ul>
