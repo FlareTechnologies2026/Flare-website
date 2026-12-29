@@ -1283,3 +1283,14 @@ a:hover { color: #9e2907 }
   .apply-form { padding: 18px 18px 24px; }
   .apply-row-2 { grid-template-columns: 1fr; }
 }
+
+/* Logo marquee */
+.logo-marquee-band{background:#0B0E12;padding:34px 0 38px;overflow:hidden}
+.logo-marquee-label{text-align:center;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:#8A95A3;margin:0 0 24px}
+.logo-marquee{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.logo-marquee:hover{animation-play-state:paused}
+.logo-marquee ul{display:flex;align-items:center;gap:80px;padding:0 32px;margin:0;list-style:none}
+.logo-marquee li{margin:0;flex-shrink:0}
+.logo-marquee-img{height:56px;width:auto;max-width:190px;object-fit:contain;filter:grayscale(1) brightness(1.6);opacity:.75;transition:filter .3s ease,opacity .3s ease}
+.logo-marquee-img:hover{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.logo-marquee{animation:none}.logo-marquee ul[aria-hidden="true"]{display:none}}
