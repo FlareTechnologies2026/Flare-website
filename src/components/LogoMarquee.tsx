@@ -19,6 +19,20 @@ const logos = [
   { name: "RKeon Life Sciences", src: "/assets/rkeon.png" },
   { name: "Eyecojic", src: "/assets/eyecojic.png" },
   { name: "Nuroen", src: "/assets/nuroen.svg" },
+  { name: "TronWeb Rentals", src: "/assets/tronweb-rentals.png" },
+  { name: "GrowFX Pro", src: "/assets/growfx-pro.png" },
+  { name: "Mox Mind Interactive", src: "/assets/mox-mind-interactive.webp" },
+  { name: "Hungry Owl", src: "/assets/hungry-owl.png" },
+  { name: "Aishu's Kitchen", src: "/assets/aishus-kitchen.png" },
+  { name: "Behind the Curtain", src: "/assets/behind-the-curtain.png" },
+  { name: "Growthmind Realty", src: "/assets/growthmind-realty.png" },
+  { name: "Construction Managers", src: "/assets/construction-managers.png" },
+  { name: "Interior Managers", src: "/assets/interior-managers.png" },
+  { name: "Ifitmash", src: "/assets/ifitmash.jpg" },
+  { name: "Architect 4 You", src: "/assets/architect-4-you.svg" },
+  { name: "CyberPower", src: "/assets/cyberpower.png" },
+  { name: "Palmo", src: "/assets/palmo.svg" },
+  { name: "Classmate AI", src: "/assets/classmate-ai.png" },
 ];
 
 function LogoRow({ duplicate = false }: { duplicate?: boolean }) {
