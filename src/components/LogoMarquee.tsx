@@ -39,7 +39,7 @@ function LogoRow({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <ul aria-hidden={duplicate || undefined}>
       {logos.map((logo) => (
-        <li key={logo.src}>
+        <li key={logo.src} className={["SUGAR Cosmetics", "Charminar Biryani", "Fast&Up"].includes(logo.name) ? "logo-chip-dark" : undefined}>
           <Image
             src={logo.src}
             alt={duplicate ? "" : `${logo.name} logo`}
@@ -65,3 +65,4 @@ export default function LogoMarquee() {
     </section>
   );
 }
+  
