@@ -1293,3 +1293,5 @@ a:hover { color: #9e2907 }
 .logo-chip-dark{background:#0B0E12;border-radius:14px;padding:8px 14px}
 @keyframes logo-marquee-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.logo-marquee{animation:none}.logo-marquee ul[aria-hidden="true"]{display:none}}
+@media (max-width:640px){.logo-marquee-band{padding:24px 0 28px}.logo-marquee{animation-duration:45s}.logo-marquee ul{gap:48px;padding:0 48px 0 0}.logo-marquee li{width:140px;height:52px}.logo-marquee-img{height:40px;max-width:140px}.logo-marquee-label{font-size:11px;padding:0 16px}}
+@media (min-width:641px) and (max-width:1024px){.logo-marquee ul{gap:64px;padding:0 64px 0 0}.logo-marquee li{width:170px}.logo-marquee-img{height:48px;max-width:170px}}
