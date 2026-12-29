@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" fill="none">
+  <rect x="22" y="25" width="50" height="50" rx="12" fill="#7b37fe" opacity="0.12"/>
+  <rect x="22" y="25" width="50" height="50" rx="12" stroke="#7b37fe" stroke-width="1.5"/>
+  <text x="47" y="50" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-size="26" font-weight="700" fill="#7b37fe">P</text>
+  <text x="86" y="44" font-family="Poppins, sans-serif" font-size="21" font-weight="700" fill="currentColor">Palmo</text>
+  <text x="86" y="62" font-family="Poppins, sans-serif" font-size="9" font-weight="600" fill="currentColor" opacity="0.5" letter-spacing="1.5">AI VISION</text>
+</svg>
