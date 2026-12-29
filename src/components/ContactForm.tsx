@@ -1,77 +1,69 @@
 'use client'
-import React, { useState, useRef } from 'react'
-import { useRouter } from 'next/navigation'
 
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[]
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { useRef, useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 
-const EMAIL ='marketing@flaretechnologies.in'
-const PHONE = '+91 78991 04311'
-const WHATSAPP = 'https://wa.me/917899104311'
+const EMAIL = 'marketing@flaretechnologies.in'
+const PHONE_DISPLAY = '+91 78991 04311'
+const PHONE_TEL = '+917899104311'
+const WHATSAPP = 'https://wa.me/917899104311?text=Hi%20Flare%2C%20I%20want%20to%20discuss%20growth%20for%20my%20company.'
 const LINKEDIN = 'https://www.linkedin.com/company/flaretechnologiespvtltd/'
+const INSTAGRAM = 'https://www.instagram.com/flare_technologies/'
 
 export default function ContactForm() {
-  const router = useRouter()
-  const [nameInvalid, setNameInvalid] = useState(false)
-  const [emailInvalid, setEmailInvalid] = useState(false)
-  const [note, setNote] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
-  const formRef = useRef<HTMLFormElement>(null)
+  const [note, setNote] = useState('')
+  const [nameInvalid, setNameInvalid] = useState(false)
+  const [emailInvalid, setEmailInvalid] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const name = nameRef.current?.value.trim() ?? ''
-    const email = emailRef.current?.value.trim() ?? ''
-    let ok = true
-    setNameInvalid(false)
-    setEmailInvalid(false)
-    if (!name) { setNameInvalid(true); ok = false }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setEmailInvalid(true); ok = false }
-    if (!ok) {
-      setNote('Add your name and a valid work email so we can reply.')
-      ;(!name ? nameRef : emailRef).current?.focus()
-      return
-    }
-    const form = formRef.current!
+    const form = formRef.current
+    if (!form) return
     const data = new FormData(form)
+    const name = String(data.get('name') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const service = String(data.get('service') || '')
+    setNameInvalid(!name)
+    setEmailInvalid(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    if (!name) { nameRef.current?.focus(); return }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailRef.current?.focus(); return }
+    if (data.get('bot-field')) return
+    setNote('Sending…')
     try {
-      const r = await fetch('/api/contact/', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(data)),
+        body: JSON.stringify(Object.fromEntries(data.entries())),
       })
-      if (!r.ok) throw new Error(String(r.status))
-      // Conversion event for Google Tag Manager. No personal data is sent.
-      window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: 'contact_form_submit', form_service: String(data.get('service') || '') })
-      // GA4 generate_lead event
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', {
-          event_category: 'contact_form',
-          form_service: String(data.get('service') || ''),
-        })
-      }
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(json?.error || 'Could not send. Please email us directly.')
+      trackEvent('generate_lead', {
+        event_category: 'lead',
+        event_label: service || 'contact',
+        service: service || 'contact',
+        method: 'contact_form',
+      })
       form.reset()
-      router.push('/thank-you')
-    } catch {
-      setNote(`We could not send the form from this page. Please write to ${EMAIL} and we will reply within one working day.`)
+      window.location.href = '/thank-you'
+    } catch (err) {
+      setNote(err instanceof Error ? err.message : 'Could not send. Please email us directly.')
     }
   }
 
   return (
     <div className="contact-grid">
-      <div>
-        <h1>Book a strategy call.</h1>
-        <p className="lead">Tell us about your business and what you want to grow. In 30 minutes we will look at your current pipeline, tell you which plan fits, and send a written proposal within two working days.</p>
+      <div className="contact-info">
+        <h2>Talk to Flare</h2>
+        <p>Prefer to reach out directly? Use any of these, or send the form and we will reply within one business day.</p>
         <ul className="contact-list">
-          <li><span>Email</span><a href={`mailto:${EMAIL}`} onClick={() => window.gtag?.('event', 'click_email', { event_category: 'contact' })}>{EMAIL}</a></li>
-          <li><span>WhatsApp</span><a href={WHATSAPP} onClick={() => window.gtag?.('event', 'click_whatsapp', { event_category: 'contact' })}>WhatsApp</a>{' / '}<a href={`tel:+917899104311`} onClick={() => window.gtag?.('event', 'click_call', { event_category: 'contact' })}>{PHONE}</a></li>
+          <li><span>Email</span><a href={`mailto:${EMAIL}`} onClick={() => trackEvent('click_email', { event_category: 'contact' })}>{EMAIL}</a></li>
+          <li><span>Phone</span><a href={`tel:${PHONE_TEL}`} onClick={() => trackEvent('click_call', { event_category: 'contact' })}>{PHONE_DISPLAY}</a></li>
+          <li><span>WhatsApp</span><a href={WHATSAPP} onClick={() => trackEvent('click_whatsapp', { event_category: 'contact' })}>Chat on WhatsApp</a></li>
           <li><span>LinkedIn</span><a href={LINKEDIN} rel="noopener">Flare Technologies</a></li>
+          <li><span>Instagram</span><a href={INSTAGRAM} rel="noopener">@flare_technologies</a></li>
           <li><span>Location</span><span>Bengaluru, India</span></li>
         </ul>
       </div>
