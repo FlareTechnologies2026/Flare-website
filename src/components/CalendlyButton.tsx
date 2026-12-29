@@ -1,8 +1,6 @@
 'use client'
 
-declare global {
-  interface Window { gtag?: (...args: unknown[]) => void }
-}
+import { trackEvent } from '@/lib/analytics'
 
 const BOOKING_URL = 'https://calendly.com/flaregraphicsdigit/30min'
 
@@ -13,7 +11,7 @@ export default function CalendlyButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Book a strategy call"
-      onClick={() => window.gtag?.('event', 'click_booking', { event_category: 'contact' })}
+      onClick={() => trackEvent('click_booking', { event_category: 'contact' })}
       style={{
         position: 'fixed',
         bottom: '28px',
@@ -35,7 +33,7 @@ export default function CalendlyButton() {
         whiteSpace: 'nowrap',
       }}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" />
         <line x1="16" y1="2" x2="16" y2="6" />
         <line x1="8" y1="2" x2="8" y2="6" />
