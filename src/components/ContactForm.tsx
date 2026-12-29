@@ -1,12 +1,12 @@
 'use client'
-
-import React, { useRef, useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { trackEvent } from '@/lib/analytics'
 
-const EMAIL = 'marketing@flaretechnologies.in'
+const EMAIL ='marketing@flaretechnologies.in'
 const PHONE = '+91 78991 04311'
 const WHATSAPP = 'https://wa.me/917899104311'
+const LINKEDIN = 'https://www.linkedin.com/company/flaretechnologiespvtltd/'
 
 declare global {
   interface Window {
@@ -16,54 +16,56 @@ declare global {
 
 export default function ContactForm() {
   const router = useRouter()
-  const formRef = useRef<HTMLFormElement>(null)
-  const nameRef = useRef<HTMLInputElement>(null)
-  const emailRef = useRef<HTMLInputElement>(null)
-  const [note, setNote] = useState('')
   const [nameInvalid, setNameInvalid] = useState(false)
   const [emailInvalid, setEmailInvalid] = useState(false)
+  const [note, setNote] = useState('')
+  const nameRef = useRef<HTMLInputElement>(null)
+  const emailRef = useRef<HTMLInputElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const form = formRef.current
-    if (!form) return
-    const data = Object.fromEntries(new FormData(form).entries())
-    const name = String(data.name || '').trim()
-    const email = String(data.email || '').trim()
-    const service = String(data.service || '')
-    const okName = name.length > 0
-    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    setNameInvalid(!okName)
-    setEmailInvalid(!okEmail)
-    if (!okName) { nameRef.current?.focus(); return }
-    if (!okEmail) { emailRef.current?.focus(); return }
-    if (data['bot-field']) return
-    setNote('Sending…')
+    const name = nameRef.current?.value.trim() || ''
+    const email = emailRef.current?.value.trim() || ''
+    let ok = true
+    setNameInvalid(false)
+    setEmailInvalid(false)
+    if (!name) { setNameInvalid(true); ok = false }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setEmailInvalid(true); ok = false }
+    if (!ok) {
+      setNote('Add your name and a valid work email so we can reply.')
+      ;(!name ? nameRef : emailRef).current?.focus()
+      return
+    }
+    const form = formRef.current!
+    const data = new FormData(form)
     try {
-      const res = await fetch('/api/contact', {
+      const r = await fetch('/api/contact/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(Object.fromEntries(data)),
       })
-      if (!res.ok) throw new Error('send failed')
+      if (!r.ok) throw new Error(String(r.status))
+      // Conversion: GTM picks this up (GA4 generate_lead is configured in GTM).
       window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: 'contact_form_submit', form_service: service || 'contact' })
+      window.dataLayer.push({ event: 'contact_form_submit', form_service: String(data.get('service') || '') })
       form.reset()
       router.push('/thank-you')
     } catch {
-      setNote(`We could not send the form just now. Please email ${EMAIL} or message us on WhatsApp and we will reply within one business day.`)
+      setNote(`We could not send the form from this page. Please write to ${EMAIL} and we will reply within one business day.`)
     }
   }
 
   return (
     <div className="contact-grid">
-      <div className="contact-info">
+      <div>
         <h1>Book a strategy call.</h1>
         <p className="lead">Tell us about your business and what you want to grow. In 30 minutes we will look at your current funnel, tell you plainly where the gaps are, and send a written proposal within two working days.</p>
         <ul className="contact-list">
           <li><span>Email</span><a href={`mailto:${EMAIL}`} onClick={() => trackEvent('click_email', { event_category: 'contact' })}>{EMAIL}</a></li>
           <li><span>Phone</span><a href="tel:+917899104311" onClick={() => trackEvent('click_call', { event_category: 'contact' })}>{PHONE}</a></li>
           <li><span>WhatsApp</span><a href={WHATSAPP} onClick={() => trackEvent('click_whatsapp', { event_category: 'contact' })}>Chat on WhatsApp</a></li>
+          <li><span>LinkedIn</span><a href={LINKEDIN} rel="noopener">Flare Technologies</a></li>
           <li><span>Location</span><span>Bengaluru, India</span></li>
         </ul>
       </div>
