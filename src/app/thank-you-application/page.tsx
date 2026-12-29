@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/thank-you-application/' },
   title: 'Application Received | Flare Technologies',
   description: 'Your job application has been received. We will review it and get back to you soon.',
   robots: { index: false, follow: false },

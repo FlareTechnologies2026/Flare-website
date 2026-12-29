@@ -7,6 +7,7 @@ import CtaBand from '@/components/CtaBand'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog/' },
   title: 'Blog | Flare Technologies',
   description: 'B2B marketing, lead generation and sales insights from the Flare Technologies team.',
   openGraph: {

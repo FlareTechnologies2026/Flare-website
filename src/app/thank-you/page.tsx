@@ -3,6 +3,7 @@ import Link from 'next/link'
 import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/thank-you/' },
   title: 'Thank You | Flare Technologies',
   description: 'We have received your request and will get back to you within one working day.',
   robots: { index: false, follow: false },
