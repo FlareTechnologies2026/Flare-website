@@ -8,6 +8,7 @@ import CtaBand from '@/components/CtaBand'
 const page = BY_SLUG['contact']
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact/' },
   title: page.title,
   description: page.desc,
   openGraph: { title: page.title, description: page.desc, images: ['/assets/og-image.png'] },

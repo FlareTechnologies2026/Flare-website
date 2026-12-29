@@ -9,6 +9,7 @@ import HomeClient from '@/components/HomeClient'
 import { SYSTEM_STEPS, CASES } from '@/lib/content'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/' },
   title: 'Flare Technologies | B2B Lead Generation & Growth Team — India',
   description: 'We book qualified sales meetings for B2B companies in India. Flare finds your buyers, runs outreach and ads, and our sales team puts meetings in your calendar.',
 }

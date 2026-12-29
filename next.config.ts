@@ -15,6 +15,16 @@ const config: NextConfig = {
       { source: '/video-production/', destination: '/demand-generation-agency', permanent: true },
       { source: '/portfolio', destination: '/case-studies', permanent: true },
       { source: '/portfolio/', destination: '/case-studies', permanent: true },
+      { source: '/main-services/lead-generation', destination: '/b2b-lead-generation-agency/', permanent: true },
+      { source: '/main-services/lead-generation/', destination: '/b2b-lead-generation-agency/', permanent: true },
+      { source: '/main-services/website-design', destination: '/custom-development/web-development/', permanent: true },
+      { source: '/main-services/website-design/', destination: '/custom-development/web-development/', permanent: true },
+      { source: '/main-services/appointment-setting', destination: '/appointment-setting/', permanent: true },
+      { source: '/main-services/appointment-setting/', destination: '/appointment-setting/', permanent: true },
+      { source: '/services/seo', destination: '/seo-aeo-geo/', permanent: true },
+      { source: '/services/seo/', destination: '/seo-aeo-geo/', permanent: true },
+      { source: '/contact-us', destination: '/contact/', permanent: true },
+      { source: '/contact-us/', destination: '/contact/', permanent: true },
     ]
   },
 }

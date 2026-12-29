@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 const page = BY_SLUG['industries/fintech']
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/industries/fintech/' },
   title: page.title,
   description: page.desc,
   openGraph: { title: page.title, description: page.desc, images: ['/assets/og-image.png'] },

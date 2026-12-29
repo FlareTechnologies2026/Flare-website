@@ -6,6 +6,7 @@ import CareersClient from '@/components/CareersClient'
 const page = BY_SLUG['careers']
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/careers/' },
   title: page.title,
   description: page.desc,
   openGraph: { title: page.title, description: page.desc, images: ['/assets/og-image.png'] },

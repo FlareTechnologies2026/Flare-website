@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy-policy/' },
   title: 'Privacy Policy | Flare Technologies',
   description: 'Privacy Policy for Flare Technologies. How we collect, use and protect your personal information.',
   robots: { index: true, follow: true },
