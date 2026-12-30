@@ -20,7 +20,7 @@ create table if not exists blog_posts (
 
 -- Author social links shown on the blog post and listing pages.
 alter table blog_posts add column if not exists author_linkedin   text;
-alter table blog_posts add column if not exists author_instagram  text;
+alter table blog_posts add column if not exists company_linkedin  text;
 alter table blog_posts add column if not exists company_instagram text;
 
 -- Allow public read of published posts (no auth required).

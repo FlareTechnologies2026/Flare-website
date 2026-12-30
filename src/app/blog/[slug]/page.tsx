@@ -136,9 +136,7 @@ export default async function BlogPostPage({ params }: Props) {
                 {post.authorLinkedIn && (
                   <a href={post.authorLinkedIn} target="_blank" rel="noopener noreferrer">Author LinkedIn</a>
                 )}
-                {post.authorInstagram && (
-                  <a href={post.authorInstagram} target="_blank" rel="noopener noreferrer">Author Instagram</a>
-                )}
+                <a href={post.companyLinkedIn || 'https://www.linkedin.com/company/flaretechnologiespvtltd/'} target="_blank" rel="noopener noreferrer">Flare Technologies on LinkedIn</a>
                 <a href={post.companyInstagram || 'https://www.instagram.com/flare_technologies/'} target="_blank" rel="noopener noreferrer">Flare Technologies on Instagram</a>
               </p>
             </div>
