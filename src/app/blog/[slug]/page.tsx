@@ -52,6 +52,9 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getPostBySlug(slug)
   if (!post || !post.published) notFound()
 
+  // Safety: blocks may be null/undefined if the DB row is old
+  const blocks = post.blocks || []
+
   return (
     <>
       <article>
@@ -86,8 +89,8 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="wrap" style={{ maxWidth: 780 }}>
 
             {/* Section blocks */}
-            {post.blocks.filter(b => b.type === 'section').length > 0 && (
-              post.blocks.filter(b => b.type === 'section').map((block, i) => {
+            {blocks.filter(b => b.type === 'section').length > 0 && (
+              blocks.filter(b => b.type === 'section').map((block, i) => {
                 if (block.type !== 'section') return null
                 return (
                   <div key={i} style={{ marginBottom: '2.5rem' }}>
@@ -102,11 +105,11 @@ export default async function BlogPostPage({ params }: Props) {
             )}
 
             {/* FAQ blocks */}
-            {post.blocks.filter(b => b.type === 'faq').length > 0 && (
+            {blocks.filter(b => b.type === 'faq').length > 0 && (
               <div className="blog-faq-section">
                 <h2 className="blog-section-heading">Frequently Asked Questions</h2>
                 <div className="blog-faq-list">
-                  {post.blocks.filter(b => b.type === 'faq').map((block, i) => {
+                  {blocks.filter(b => b.type === 'faq').map((block, i) => {
                     if (block.type !== 'faq') return null
                     return (
                       <div key={i} className="blog-faq-item">
@@ -156,3 +159,5 @@ export async function generateStaticParams() {
   const posts = await getPosts(true)
   return posts.map(p => ({ slug: p.slug }))
 }
+
+export const dynamicParams = true
