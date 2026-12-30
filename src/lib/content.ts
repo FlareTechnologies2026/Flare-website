@@ -349,11 +349,11 @@ Many clients use Flare first, then hire in-house once the playbook is proven, an
     slug: 'linkedin-lead-generation',
     nav_group: 'Lead Generation',
     kind: 'service',
-    keyword: 'linkedin lead generation agency',
-    title: 'LinkedIn Lead Generation Agency for B2B | Flare',
-    desc: 'Done-for-you LinkedIn outreach: we fix your profile, target decision-makers and hand warm replies to our sales team to book meetings.',
-    h1: 'LinkedIn lead generation agency for B2B companies.',
-    lead: 'LinkedIn is where your buyers check who you are before they reply. We fix your profile first, then run personalised outreach to the exact decision-makers you want, and our sales team turns replies into booked meetings.',
+    keyword: 'linkedin lead generation agency india',
+    title: 'LinkedIn Lead Generation Agency in India | B2B Meetings — Flare',
+    desc: 'LinkedIn lead generation agency in India: founder-profile outreach to decision-makers across India, replies handled by our sales team, meetings booked. From ₹75,000/month.',
+    h1: 'LinkedIn lead generation agency in India that books B2B meetings.',
+    lead: 'Your buyers across India — Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai, Ahmedabad — check your LinkedIn profile before they reply. We fix the profile first, run human-written outreach to exact decision-makers, and our in-house sales team turns replies into booked meetings. One connected system, from ₹75,000/month.',
     includes: ['Profile and company page rewrite', 'Sales Navigator targeting', 'Personalised connection and follow-up messages', 'InMail campaigns', 'Reply handling by our sales team', 'Weekly reporting'],
     sections: [
       ['Why LinkedIn works for B2B', `Your buyers are on LinkedIn with their real job title, company and seniority. That makes it possible to reach the head of procurement at a 200-person manufacturer in Dubai, rather than guessing from an email list.
@@ -375,6 +375,17 @@ Specific, short, and about them. Every message is written for your market and ap
 - **Engagement first** for very senior buyers: we comment on their posts for a week or two before reaching out.
 
 Every reply, positive or not, is answered by a person on our team.`],
+      ['Pricing: published, package-first', `LinkedIn lead generation at Flare is part of our Lead Generation & Sales Appointments system at **₹75,000 per month** in India. That includes profile rewrite, Sales Navigator targeting, human-written outreach, reply handling and [appointment setting](/appointment-setting/) — not a cheap automation tool sending template spam.
+
+Market context: LinkedIn agencies in India charge roughly ₹35,000–₹90,000/month, and the cheapest offers are usually automated volume that burns your profile. We sit mid-market on purpose: researched accounts, founder-led messages, real people on replies. Need the full system — ads, SEO, social and tech with lead generation? That is the [Full Growth System](/india/b2b-marketing-agency/) at ₹1,35,000/month.`],
+      ['Proof, not promises', `- **260+ qualified CISO-level leads in 45 days** for an AI security SaaS selling into the US and Singapore.
+- **159K+ LinkedIn impressions and 1,300+ new followers in 90 days** for CSG Advisory through a LinkedIn growth system.
+- **540+ followers in 90 days across 3 channels** for AI Launchpad, with Sales Navigator outreach built in.
+
+We do not guarantee a fixed number of meetings — anyone who does is guessing. We report acceptance rate, reply rate, positive replies and meetings booked every week, so you see exactly what your ₹75,000 is doing.`],
+      ['Who this is for — and who it is not for', `**For:** B2B companies selling to decision-makers anywhere in India with deal sizes that justify a ₹75,000/month system, funded founders who want pipeline without hiring an SDR team, and enterprise teams tired of managing separate vendors.
+
+**Not for:** anyone wanting 10,000 automated connection requests, a ₹15,000/month spam tool, or meetings guaranteed before we have seen your market. [Book a strategy call](/contact/) and we will tell you honestly whether LinkedIn can work for your buyers.`],
       ['What we measure every week', `| Metric | What it tells us |
 | Acceptance rate | Whether the profile and targeting are right |
 | Reply rate | Whether the message is relevant |
@@ -389,8 +400,10 @@ When one number drops, we know which part to fix, instead of guessing.`],
       ['Whose profile sends the messages?', 'Usually the founder\'s, because buyers respond to founders. We can also use a sales or team member\'s profile.'],
       ['How quickly will I see replies?', 'Replies usually start in the first week of outreach, once your profile has been fixed. Meeting volume depends on your market and offer.'],
       ['Do you run LinkedIn ads too?', 'Yes, through our LinkedIn marketing service. Ads and outreach together mean prospects have seen your name before your message arrives.'],
+      ['What does LinkedIn lead generation cost in India?', 'At Flare it is part of the Lead Generation & Sales Appointments system at ₹75,000 per month, including profile, targeting, outreach, reply handling and appointment setting. No discount bundles, no revenue-share.'],
+      ['Which Indian cities do you cover?', 'All of India. Targeting is by role, seniority, company size and industry, so Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai and every other market are covered in one campaign.'],
     ],
-    related: ['b2b-lead-generation-agency', 'linkedin-marketing-agency', 'founder-personal-branding', 'appointment-setting'],
+    related: ['india/b2b-lead-generation-company', 'appointment-setting', 'b2b-lead-generation-agency', 'linkedin-marketing-agency', 'founder-personal-branding', 'india/b2b-marketing-agency'],
   },
 )
 
@@ -399,11 +412,11 @@ PAGES.push(
     slug: 'appointment-setting',
     nav_group: 'Lead Generation',
     kind: 'service',
-    keyword: 'b2b appointment setting services',
-    title: 'B2B Appointment Setting Services | Human SDRs | Flare',
-    desc: 'Our sales team calls, messages and follows up with your prospects, qualifies them and books meetings in your calendar. Real people, not bots.',
-    h1: 'B2B appointment setting by a real sales team.',
-    lead: 'Leads do not book themselves. Our sales development team follows up with your prospects by phone, LinkedIn and email, checks they are a fit, and puts qualified meetings in your calendar with notes on each one.',
+    keyword: 'appointment setting services india',
+    title: 'B2B Appointment Setting Services in India | Qualified Meetings — Flare',
+    desc: 'Appointment setting services in India: our in-house sales team qualifies prospects across India and books decision-maker meetings in your calendar. Part of our ₹75,000/month lead generation system.',
+    h1: 'Appointment setting services in India, run by a real sales team.',
+    lead: 'Leads do not book themselves. Our in-house sales team follows up with prospects across India by phone, LinkedIn and email, qualifies them against rules agreed with you in writing, and puts decision-maker meetings in your calendar with a brief before every call. Part of our ₹75,000/month lead generation system.',
     includes: ['Trained sales development reps', 'Phone, LinkedIn and email follow-up', 'Qualification against your criteria', 'Meetings booked in your calendar', 'Call notes for every meeting', 'No-show reminders'],
     sections: [
       ['Why meetings fall through', `A prospect replies "sounds interesting", then nothing happens. The founder is busy, the follow-up comes a week late, and the moment is gone. Most pipelines leak right here, between the first reply and the booked call.`],
@@ -418,6 +431,17 @@ PAGES.push(
 - Your answers to the ten questions buyers ask most often
 - Access to your calendar with meeting types set up
 - Feedback after meetings, so we can tighten qualification`],
+      ['Pricing: inside the system, not a cheap call centre', `Appointment setting at Flare is included in our Lead Generation & Sales Appointments system at **₹75,000 per month** in India — outreach, qualification, booking, reminders, no-show rebooking and weekly pipeline reporting in one package.
+
+Market context: pay-per-meeting offers in India run roughly ₹8,000–₹25,000 per meeting and often count any calendar invite as a result; an in-house SDR pod costs ₹1–2.5 lakh/month before tools. Our model is different: a meeting only counts when it meets the qualification rules we agreed with you — right person, real need, agreed timing. Need marketing and tech around it too? See the [Full Growth System](/india/b2b-marketing-agency/) at ₹1,35,000/month.`],
+      ['Proof, not promises', `- **260+ qualified CISO-level leads in 45 days** for an AI security SaaS — senior decision-makers, qualified before hand-over.
+- **3x inbound pipeline** for a Bengaluru real-estate group through lead generation and follow-up.
+- **159K+ LinkedIn impressions in 90 days** for CSG Advisory, feeding the same reply-to-meeting motion.
+
+We report meetings booked, meetings held, show-up rate and the share you rated qualified. No vanity numbers.`],
+      ['Who this is for — and who it is not for', `**For:** B2B companies selling anywhere in India whose founders or sales team cannot chase every reply, and teams that want qualified meetings without hiring and managing SDRs.
+
+**Not for:** anyone buying the cheapest dialler, counting unqualified invites as pipeline, or expecting guaranteed meetings before qualification rules exist. [Book a strategy call](/contact/) and we will define what a qualified meeting means for your business first.`],
       ['How we measure appointment setting', `We report meetings booked, meetings held, show-up rate and the share of meetings you rated as qualified. A meeting only counts when it meets the rules we agreed together.`],
     ],
     faqs: [
@@ -426,8 +450,10 @@ PAGES.push(
       ['Which time zones do you cover?', 'We agree working hours with you before launch, including Middle East and US time zones, so prospects hear back during their working day.'],
       ['Can you work leads we already have?', 'Yes. We can follow up leads from your CRM, website forms, events or ads, as well as leads we generate.'],
       ['Do you reduce no-shows?', 'Every booked meeting gets a confirmation and reminders, and our reps re-book prospects who miss a call.'],
+      ['What does appointment setting cost in India?', 'At Flare it is included in the Lead Generation & Sales Appointments system at ₹75,000 per month, with outreach, qualification, booking and reporting. We do not sell standalone cheap setter hours or pay-per-invite packages.'],
+      ['Which Indian cities do you cover?', 'All of India — Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai, Ahmedabad and beyond — in one campaign, targeted by role and company fit, not by pin code.'],
     ],
-    related: ['outsourced-sales-team', 'b2b-lead-generation-agency', 'linkedin-lead-generation', 'sales-training'],
+    related: ['india/b2b-lead-generation-company', 'linkedin-lead-generation', 'b2b-lead-generation-agency', 'outsourced-sales-team', 'india/b2b-marketing-agency'],
   },
   {
     slug: 'demand-generation-agency',
