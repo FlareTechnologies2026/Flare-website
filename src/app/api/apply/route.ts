@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
     })
   } catch (dbErr) {
     console.error('application DB error:', dbErr)
-    // Resume is uploaded — don't lose it. Return error so user knows.
+    // Resume is uploaded - don't lose it. Return error so user knows.
     return NextResponse.json(
       { error: 'Application could not be saved. Please email us directly.' },
       { status: 500 }

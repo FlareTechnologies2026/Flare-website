@@ -5,7 +5,7 @@ function isAdmin(req: NextRequest): boolean {
   return req.cookies.get('flare_admin')?.value === '1'
 }
 
-// DELETE — admin only: remove an application
+// DELETE - admin only: remove an application
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

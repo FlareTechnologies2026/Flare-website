@@ -14,7 +14,7 @@ export function middleware(req: NextRequest) {
 
   const authed = req.cookies.get('flare_admin')?.value === '1'
 
-  // Block /admin/* — redirect to login
+  // Block /admin/* - redirect to login
   if (pathname.startsWith('/admin') && !authed) {
     const url = req.nextUrl.clone()
     url.pathname = '/admin/login'

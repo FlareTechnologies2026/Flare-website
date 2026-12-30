@@ -5,7 +5,7 @@ function isAdmin(req: NextRequest): boolean {
   return req.cookies.get('flare_admin')?.value === '1'
 }
 
-// PUT — admin only: update a vacancy
+// PUT - admin only: update a vacancy
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -37,7 +37,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   return NextResponse.json(updated)
 }
 
-// DELETE — admin only: remove a vacancy
+// DELETE - admin only: remove a vacancy
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

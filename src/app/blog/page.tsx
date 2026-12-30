@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
 }
 
-// No static posts — all blogs managed via admin
+// No static posts - all blogs managed via admin
 const STATIC_POSTS: never[] = []
 
 export default async function BlogIndexPage() {
@@ -50,6 +50,16 @@ export default async function BlogIndexPage() {
                   <p className="blog-meta">
                     <span className="blog-tag">{post.category}</span>
                     <span>{new Date(post.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                    <span className="blog-card-author">
+                      By{' '}
+                      {post.authorLinkedIn ? (
+                        <a href={post.authorLinkedIn} target="_blank" rel="noopener noreferrer">{post.author}</a>
+                      ) : post.author}
+                    </span>
+                    {post.authorInstagram && (
+                      <a href={post.authorInstagram} target="_blank" rel="noopener noreferrer" className="blog-card-social">Instagram</a>
+                    )}
+                    <a href={post.companyInstagram || 'https://www.instagram.com/flare_technologies/'} target="_blank" rel="noopener noreferrer" className="blog-card-social">Flare IG</a>
                   </p>
                   <h2 className="blog-card-title">
                     <Link href={`/blog/${post.slug}/`}>{post.title}</Link>

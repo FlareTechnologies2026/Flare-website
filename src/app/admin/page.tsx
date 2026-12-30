@@ -17,13 +17,15 @@ const emptyCaseForm: CaseForm = {
 
 interface BlogForm {
   slug: string; title: string; excerpt: string; blocks: ContentBlock[]
-  coverImage: string; author: string; publishedAt: string; category: string
+  coverImage: string; author: string; authorLinkedIn: string; authorInstagram: string; companyInstagram: string
+  publishedAt: string; category: string
   metaTitle: string; metaDesc: string; ogImage: string; published: boolean
 }
 const emptyBlogForm: BlogForm = {
   slug: '', title: '', excerpt: '',
   blocks: [{ type: 'section', heading: '', body: '' }],
   coverImage: '', author: 'Flare Technologies',
+  authorLinkedIn: '', authorInstagram: '', companyInstagram: '',
   publishedAt: new Date().toISOString().split('T')[0],
   category: 'B2B Marketing', metaTitle: '', metaDesc: '', ogImage: '', published: false,
 }
@@ -67,6 +69,7 @@ export default function AdminPage() {
   const [authed, setAuthed]       = useState(false)
   const [checking, setChecking]   = useState(true)
   const [password, setPassword]   = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loginError, setLoginErr] = useState('')
 
   /* shared */
@@ -127,11 +130,19 @@ export default function AdminPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault(); setLoginErr('')
-    const r = await fetch('/api/admin/login', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    })
-    if (r.ok) { setAuthed(true); setPassword('') } else setLoginErr('Wrong password.')
+    try {
+      const r = await fetch('/api/admin/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
+      if (r.ok) { setAuthed(true); setPassword('') }
+      else {
+        const data = await r.json().catch(() => null)
+        setLoginErr(r.status === 401 ? 'Wrong password.' : (data?.error || `Login failed (${r.status}).`))
+      }
+    } catch {
+      setLoginErr('Could not reach the login endpoint. Is the dev server running?')
+    }
   }
 
   const handleLogout = async () => {
@@ -195,6 +206,7 @@ export default function AdminPage() {
       slug: p.slug, title: p.title, excerpt: p.excerpt,
       blocks: p.blocks?.length ? p.blocks : [{ type: 'section', heading: '', body: '' }],
       coverImage: p.coverImage || '', author: p.author,
+      authorLinkedIn: p.authorLinkedIn || '', authorInstagram: p.authorInstagram || '', companyInstagram: p.companyInstagram || '',
       publishedAt: p.publishedAt.split('T')[0], category: p.category,
       metaTitle: p.metaTitle || '', metaDesc: p.metaDesc || '',
       ogImage: p.ogImage || '', published: p.published,
@@ -221,7 +233,7 @@ export default function AdminPage() {
   const handleSaveBlog = async (e: React.FormEvent) => {
     e.preventDefault(); setSaving(true); setMsg('')
     const cleanBlocks = blogForm.blocks.filter(b => b.type === 'section' ? (b.heading || b.body) : (b.question || b.answer))
-    const payload = { ...blogForm, blocks: cleanBlocks, coverImage: blogForm.coverImage || undefined, ogImage: blogForm.ogImage || undefined, metaTitle: blogForm.metaTitle || blogForm.title, metaDesc: blogForm.metaDesc || blogForm.excerpt, publishedAt: new Date(blogForm.publishedAt).toISOString() }
+    const payload = { ...blogForm, blocks: cleanBlocks, coverImage: blogForm.coverImage || undefined, ogImage: blogForm.ogImage || undefined, authorLinkedIn: blogForm.authorLinkedIn || undefined, authorInstagram: blogForm.authorInstagram || undefined, companyInstagram: blogForm.companyInstagram || undefined, metaTitle: blogForm.metaTitle || blogForm.title, metaDesc: blogForm.metaDesc || blogForm.excerpt, publishedAt: new Date(blogForm.publishedAt).toISOString() }
     try {
       const r = editingPost
         ? await fetch(`/api/blog/${editingPost.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
@@ -285,7 +297,29 @@ export default function AdminPage() {
           <p style={{ color: '#8A95A3', fontSize: 14 }}>Enter your password to continue.</p>
         </div>
         {loginError && <div style={{ background: 'rgba(244,20,12,.12)', border: '1px solid rgba(244,20,12,.3)', borderRadius: 8, padding: '10px 14px', marginBottom: 16, fontSize: 14, color: '#F4140C' }}>{loginError}</div>}
-        <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} autoFocus style={inp} />
+        <div style={{ position: 'relative', marginBottom: 12 }}>
+          <input
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            autoFocus
+            style={{ ...inp, marginBottom: 0, paddingRight: 44 }}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(v => !v)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            title={showPassword ? 'Hide password' : 'Show password'}
+            style={{
+              position: 'absolute', right: 6, top: '50%', transform: 'translateY(-50%)',
+              background: 'none', border: 'none', cursor: 'pointer',
+              fontSize: 16, color: '#B2BBC6', padding: '6px 8px', lineHeight: 1,
+            }}
+          >
+            {showPassword ? '🙈' : '👁'}
+          </button>
+        </div>
         <button type="submit" style={{ ...btnP, width: '100%', marginTop: 8 }}>Log in</button>
       </form>
     </div>
@@ -321,7 +355,7 @@ export default function AdminPage() {
           <iframe
             src={`${viewingResume.resume_url}#toolbar=1&navpanes=0`}
             style={{ flex: 1, border: 'none', width: '100%' }}
-            title={`Resume — ${viewingResume.name}`}
+            title={`Resume - ${viewingResume.name}`}
           />
         </div>
       )}
@@ -398,7 +432,7 @@ export default function AdminPage() {
               {cases.map(c => (
                 <div key={c.id} style={{ ...card, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <p style={{ fontWeight: 600, fontSize: 15, margin: 0 }}>{c.client} — {c.sector}</p>
+                    <p style={{ fontWeight: 600, fontSize: 15, margin: 0 }}>{c.client} - {c.sector}</p>
                     <p style={{ color: '#8A95A3', fontSize: 13, margin: '4px 0 0' }}>{c.title}</p>
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
@@ -432,7 +466,7 @@ export default function AdminPage() {
                 </div>
               </div>
               <label style={lbl}>Excerpt</label>
-              <textarea value={blogForm.excerpt} onChange={e => setBlogForm(f => ({ ...f, excerpt: e.target.value }))} rows={2} placeholder="1–2 sentence summary." style={{ ...inp, resize: 'vertical' }} required />
+              <textarea value={blogForm.excerpt} onChange={e => setBlogForm(f => ({ ...f, excerpt: e.target.value }))} rows={2} placeholder="1-2 sentence summary." style={{ ...inp, resize: 'vertical' }} required />
               <label style={lbl}>Cover image</label>
               <input value={coverImgName} onChange={e => setCoverName(e.target.value)} placeholder="Image name for SEO e.g. b2b-lead-india" style={{ ...inp, marginBottom: 8 }} />
               <p style={hint}>Name your image (no spaces, no .jpg). Then upload below.</p>
@@ -445,6 +479,23 @@ export default function AdminPage() {
                 <div><label style={lbl}>Author</label><input value={blogForm.author} onChange={e => setBlogForm(f => ({ ...f, author: e.target.value }))} style={inp} /></div>
                 <div><label style={lbl}>Category</label><input value={blogForm.category} onChange={e => setBlogForm(f => ({ ...f, category: e.target.value }))} style={inp} /></div>
                 <div><label style={lbl}>Publish date</label><input type="date" value={blogForm.publishedAt} onChange={e => setBlogForm(f => ({ ...f, publishedAt: e.target.value }))} style={inp} /></div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
+                <div>
+                  <label style={lbl}>Author LinkedIn URL</label>
+                  <input value={blogForm.authorLinkedIn} onChange={e => setBlogForm(f => ({ ...f, authorLinkedIn: e.target.value }))} placeholder="https://www.linkedin.com/in/username" style={inp} />
+                  <p style={hint}>Shown as the author's LinkedIn link on the post.</p>
+                </div>
+                <div>
+                  <label style={lbl}>Author Instagram URL</label>
+                  <input value={blogForm.authorInstagram} onChange={e => setBlogForm(f => ({ ...f, authorInstagram: e.target.value }))} placeholder="https://www.instagram.com/username" style={inp} />
+                  <p style={hint}>Author's personal Instagram profile.</p>
+                </div>
+                <div>
+                  <label style={lbl}>Company Instagram URL</label>
+                  <input value={blogForm.companyInstagram} onChange={e => setBlogForm(f => ({ ...f, companyInstagram: e.target.value }))} placeholder="https://www.instagram.com/flare_technologies" style={inp} />
+                  <p style={hint}>Company page link. Leave blank to use the Flare company page.</p>
+                </div>
               </div>
               {/* content blocks */}
               <div style={{ borderTop: '1px solid #353D47', paddingTop: 24, marginTop: 8 }}>
@@ -552,11 +603,11 @@ export default function AdminPage() {
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                <div><label style={lbl}>Experience required</label><input value={vacancyForm.experience} onChange={e => setVacancyForm(f => ({ ...f, experience: e.target.value }))} placeholder="e.g. 1–3 years" style={inp} /></div>
-                <div><label style={lbl}>Salary range</label><input value={vacancyForm.salary} onChange={e => setVacancyForm(f => ({ ...f, salary: e.target.value }))} placeholder="e.g. ₹4–6 LPA" style={inp} /></div>
+                <div><label style={lbl}>Experience required</label><input value={vacancyForm.experience} onChange={e => setVacancyForm(f => ({ ...f, experience: e.target.value }))} placeholder="e.g. 1-3 years" style={inp} /></div>
+                <div><label style={lbl}>Salary range</label><input value={vacancyForm.salary} onChange={e => setVacancyForm(f => ({ ...f, salary: e.target.value }))} placeholder="e.g. ₹4-6 LPA" style={inp} /></div>
               </div>
               <label style={lbl}>About the role</label>
-              <textarea value={vacancyForm.about_role} onChange={e => setVacancyForm(f => ({ ...f, about_role: e.target.value }))} rows={3} placeholder="2–3 sentences about the role." style={{ ...inp, resize: 'vertical' }} />
+              <textarea value={vacancyForm.about_role} onChange={e => setVacancyForm(f => ({ ...f, about_role: e.target.value }))} rows={3} placeholder="2-3 sentences about the role." style={{ ...inp, resize: 'vertical' }} />
               <label style={lbl}>What you&apos;ll do</label>
               <textarea value={vacancyForm.responsibilities} onChange={e => setVacancyForm(f => ({ ...f, responsibilities: e.target.value }))} rows={6} placeholder={"- Run outreach campaigns\n- Track reply rates weekly"} style={{ ...inp, resize: 'vertical' }} />
               <p style={hint}>One item per line.</p>
@@ -565,7 +616,7 @@ export default function AdminPage() {
               <p style={hint}>Leave blank to hide section.</p>
               <label style={lbl}>Nice to have</label>
               <textarea value={vacancyForm.nice_to_have} onChange={e => setVacancyForm(f => ({ ...f, nice_to_have: e.target.value }))} rows={4} placeholder={"- Sales Navigator experience"} style={{ ...inp, resize: 'vertical' }} />
-              <p style={hint}>Bonus skills — not required.</p>
+              <p style={hint}>Bonus skills - not required.</p>
               <label style={lbl}>What you get</label>
               <textarea value={vacancyForm.benefits} onChange={e => setVacancyForm(f => ({ ...f, benefits: e.target.value }))} rows={4} placeholder={"- Real client work from day one\n- Fast growth in a small team"} style={{ ...inp, resize: 'vertical' }} />
               <p style={hint}>Leave blank to hide section.</p>

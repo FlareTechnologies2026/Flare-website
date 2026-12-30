@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <article>
-        {/* Hero — with cover image as background if available */}
+        {/* Hero - with cover image as background if available */}
         <section
           className="blog-hero"
           style={post.coverImage ? {
@@ -68,7 +68,13 @@ export default async function BlogPostPage({ params }: Props) {
               <span className="blog-tag" style={post.coverImage ? { background: 'rgba(255,255,255,0.2)', color: '#fff' } : undefined}>{post.category}</span>
               <span>{new Date(post.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
               <span>·</span>
-              <span>By {post.author}</span>
+              <span>
+                By{' '}
+                {post.authorLinkedIn ? (
+                  <a href={post.authorLinkedIn} target="_blank" rel="noopener noreferrer"
+                    style={{ color: 'inherit', textDecoration: 'underline' }}>{post.author}</a>
+                ) : post.author}
+              </span>
             </p>
             <h1 style={{ maxWidth: '100%', color: post.coverImage ? '#fff' : undefined }}>{post.title}</h1>
             <p className="lead" style={{ color: post.coverImage ? 'rgba(255,255,255,0.88)' : undefined }}>{post.excerpt}</p>
@@ -118,6 +124,24 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               </div>
             )}
+
+            <div className="blog-author" style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid var(--ink-100)' }}>
+              <p className="blog-author-name">
+                Written by{' '}
+                {post.authorLinkedIn ? (
+                  <a href={post.authorLinkedIn} target="_blank" rel="noopener noreferrer">{post.author}</a>
+                ) : <strong>{post.author}</strong>}
+              </p>
+              <p className="blog-author-links">
+                {post.authorLinkedIn && (
+                  <a href={post.authorLinkedIn} target="_blank" rel="noopener noreferrer">Author LinkedIn</a>
+                )}
+                {post.authorInstagram && (
+                  <a href={post.authorInstagram} target="_blank" rel="noopener noreferrer">Author Instagram</a>
+                )}
+                <a href={post.companyInstagram || 'https://www.instagram.com/flare_technologies/'} target="_blank" rel="noopener noreferrer">Flare Technologies on Instagram</a>
+              </p>
+            </div>
 
             <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid var(--ink-100)' }}>
               <Link href="/blog/" className="btn btn-outline">← Back to blog</Link>

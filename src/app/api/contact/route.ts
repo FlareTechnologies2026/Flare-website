@@ -69,9 +69,9 @@ export async function POST(req: NextRequest) {
   const rows: [string, string][] = [
     ['Name', name],
     ['Email', email],
-    ['Company', company || '—'],
-    ['Looking for', service || '—'],
-    ['Message', message || '—'],
+    ['Company', company || '-'],
+    ['Looking for', service || '-'],
+    ['Message', message || '-'],
   ]
   const html = rows
     .map(([k, v]) => `<p><strong>${k}:</strong><br>${esc(v).replace(/\n/g, '<br>')}</p>`)
