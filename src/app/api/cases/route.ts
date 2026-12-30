@@ -6,13 +6,13 @@ function isAdmin(req: NextRequest): boolean {
   return req.cookies.get('flare_admin')?.value === '1'
 }
 
-// GET — public: list all case studies
+// GET - public: list all case studies
 export async function GET() {
   const cases = await getCases()
   return NextResponse.json(cases)
 }
 
-// POST — admin only: create a new case study
+// POST - admin only: create a new case study
 export async function POST(req: NextRequest) {
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

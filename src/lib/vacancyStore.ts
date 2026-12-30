@@ -6,7 +6,7 @@ export interface Vacancy {
   department: string
   location: string
   type: string          // Full-time, Part-time, Contract, Internship
-  experience: string    // e.g. "2–4 years"
+  experience: string    // e.g. "2-4 years"
   salary: string        // optional range
   about_role: string    // markdown body
   responsibilities: string   // markdown list

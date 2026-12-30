@@ -64,26 +64,26 @@ export default function PrivacyPolicyPage() {
             <h2>3. Legal basis for processing</h2>
             <p>Where applicable under data protection law, we rely on the following lawful bases:</p>
             <ul>
-              <li><strong>Contractual necessity</strong> — to respond to your enquiry and deliver the services you requested</li>
-              <li><strong>Legitimate interests</strong> — to improve our website and follow up on genuine business enquiries</li>
-              <li><strong>Consent</strong> — where we ask for your explicit agreement, such as for marketing communications</li>
+              <li><strong>Contractual necessity</strong> - to respond to your enquiry and deliver the services you requested</li>
+              <li><strong>Legitimate interests</strong> - to improve our website and follow up on genuine business enquiries</li>
+              <li><strong>Consent</strong> - where we ask for your explicit agreement, such as for marketing communications</li>
             </ul>
 
             <h2>4. Sharing your information</h2>
             <p>We do not sell, rent or trade your personal information. We may share it with:</p>
             <ul>
-              <li><strong>Resend</strong> — our email delivery provider, used only to send you a confirmation of your form submission</li>
-              <li><strong>Google Analytics / Google Tag Manager</strong> — for anonymised website analytics</li>
-              <li><strong>Koalendar</strong> — if you book a strategy call through our booking widget</li>
-              <li><strong>Legal authorities</strong> — if required by law or to protect our rights</li>
+              <li><strong>Resend</strong> - our email delivery provider, used only to send you a confirmation of your form submission</li>
+              <li><strong>Google Analytics / Google Tag Manager</strong> - for anonymised website analytics</li>
+              <li><strong>Koalendar</strong> - if you book a strategy call through our booking widget</li>
+              <li><strong>Legal authorities</strong> - if required by law or to protect our rights</li>
             </ul>
             <p>All third-party providers are required to handle your data securely and only for the purposes we specify.</p>
 
             <h2>5. Cookies</h2>
             <p>Our website uses cookies and similar tracking technologies:</p>
             <ul>
-              <li><strong>Essential cookies</strong> — required for the website to function (e.g. admin session cookie)</li>
-              <li><strong>Analytics cookies</strong> — placed by Google Analytics to measure site usage (anonymised)</li>
+              <li><strong>Essential cookies</strong> - required for the website to function (e.g. admin session cookie)</li>
+              <li><strong>Analytics cookies</strong> - placed by Google Analytics to measure site usage (anonymised)</li>
             </ul>
             <p>
               You can control cookies through your browser settings. Disabling analytics cookies will not affect your ability to use the website.
@@ -111,12 +111,12 @@ export default function PrivacyPolicyPage() {
             <h2>8. Your rights</h2>
             <p>You have the right to:</p>
             <ul>
-              <li><strong>Access</strong> — request a copy of the personal data we hold about you</li>
-              <li><strong>Correction</strong> — ask us to correct inaccurate or incomplete data</li>
-              <li><strong>Deletion</strong> — ask us to delete your personal data (&ldquo;right to be forgotten&rdquo;)</li>
-              <li><strong>Objection</strong> — object to processing based on legitimate interests</li>
-              <li><strong>Portability</strong> — request your data in a structured, machine-readable format</li>
-              <li><strong>Withdraw consent</strong> — where processing is based on consent, withdraw it at any time</li>
+              <li><strong>Access</strong> - request a copy of the personal data we hold about you</li>
+              <li><strong>Correction</strong> - ask us to correct inaccurate or incomplete data</li>
+              <li><strong>Deletion</strong> - ask us to delete your personal data (&ldquo;right to be forgotten&rdquo;)</li>
+              <li><strong>Objection</strong> - object to processing based on legitimate interests</li>
+              <li><strong>Portability</strong> - request your data in a structured, machine-readable format</li>
+              <li><strong>Withdraw consent</strong> - where processing is based on consent, withdraw it at any time</li>
             </ul>
             <p>
               To exercise any of these rights, email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.

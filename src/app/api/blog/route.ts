@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json()
-  const { slug, title, excerpt, blocks, coverImage, author, publishedAt, category, metaTitle, metaDesc, ogImage, published } = body
+  const { slug, title, excerpt, blocks, coverImage, author, authorLinkedIn, authorInstagram, companyInstagram, publishedAt, category, metaTitle, metaDesc, ogImage, published } = body
 
   if (!slug || !title || !excerpt) {
     return NextResponse.json({ error: 'Title, slug and excerpt are required' }, { status: 400 })
@@ -35,6 +35,9 @@ export async function POST(req: NextRequest) {
     blocks: blocks || [],
     coverImage: coverImage || undefined,
     author: author || 'Flare Technologies',
+    authorLinkedIn: authorLinkedIn || undefined,
+    authorInstagram: authorInstagram || undefined,
+    companyInstagram: companyInstagram || undefined,
     publishedAt: publishedAt || new Date().toISOString(),
     category: category || 'General',
     metaTitle: metaTitle || title,

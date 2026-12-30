@@ -62,6 +62,9 @@ Things to know:
 - The store writes to the local filesystem, so it only persists on hosts with a writable, persistent disk. On serverless hosts such as Vercel, edits made through `/admin` will not persist.
 - The admin cookie is a plain flag rather than a signed session, so treat the admin as low-security until that is hardened.
 
+## Blog
+Blog posts are stored in the Supabase `blog_posts` table and managed through the Blog tab at `/admin`. Each post can carry an author byline plus links to the author's LinkedIn and Instagram profiles and the company Instagram page; these appear at the end of every post and on the blog listing cards. `supabase-blog.sql` creates the table, the author-link columns and the public read policy; run it in the Supabase SQL editor for any new database. Locally, set `NEXT_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`, or `/blog` shows no posts.
+
 ## Contact form
 
 The "Book a strategy call" form posts JSON to `/api/contact`, which validates it and emails the submission through the [Resend](https://resend.com) API. The visitor's address is set as reply-to. A hidden honeypot field silently drops bot submissions.
@@ -89,6 +92,8 @@ See [`.env.example`](.env.example).
 | `CONTACT_FROM` | Recommended | Sender, e.g. `Flare Technologies <marketing@flaretechnologies.in>`; must be on a domain verified in Resend |
 | `CONTACT_TO` | No | Where submissions are sent; defaults to `marketing@flaretechnologies.in` |
 | `ADMIN_PASSWORD` | Yes, in production | Password for `/admin` |
+| `NEXT_SUPABASE_URL` | Yes | Supabase project URL; blogs, vacancies and applications are empty without it |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Supabase service-role secret, used server-side only |
 | `NEXT_PUBLIC_GTM_ID` | No | Overrides the default Google Tag Manager container ID |
 
 Never commit `.env` or `.env.local`; both are git-ignored.

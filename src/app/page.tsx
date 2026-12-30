@@ -10,7 +10,7 @@ import { SYSTEM_STEPS, CASES } from '@/lib/content'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: 'Flare Technologies | B2B Lead Generation & Growth Team — India',
+  title: 'Flare Technologies | B2B Lead Generation & Growth Team - India',
   description: 'We book qualified sales meetings for B2B companies in India. Flare finds your buyers, runs outreach and ads, and our sales team puts meetings in your calendar.',
 }
 
@@ -31,13 +31,13 @@ const plans = [
   {
     name: 'Full Growth System',
     plain: 'Fully managed',
-    desc: 'Sales, marketing and growth run end to end — outreach, ads, SEO, content, social and consulting.',
+    desc: 'Sales, marketing and growth run end to end - outreach, ads, SEO, content, social and consulting.',
   },
 ]
 
 import LogoMarquee from '@/components/LogoMarquee'
   // Every industry name is a link (Clarity, 29 Dec 2026: 'Fintech & remittance'
-  // was tapped 3x on mobile with no navigation — dead clicks).
+  // was tapped 3x on mobile with no navigation - dead clicks).
   // Five industries have dedicated pages; the rest link to the closest proof
   // or service page until their own industry pages are built.
   const industries: [string, string][] = [
@@ -53,14 +53,14 @@ import LogoMarquee from '@/components/LogoMarquee'
     ['Consumer apps', '/paid-ads/app-install-campaigns/'],
   ]
 
-// First FAQ open by default — moved "What does Flare do?" to top and marked open
+// First FAQ open by default - moved "What does Flare do?" to top and marked open
 const homeFaqs: [string, string][] = [
   ['What does Flare Technologies do?', 'Flare runs sales and marketing for B2B companies in India, the UAE and the US as one system. We find your ideal buyers, build verified lead lists, fix your LinkedIn and website for SEO, run outreach and ads, and our in-house sales team books qualified meetings straight into your calendar. We also build custom software, mobile apps and ERP systems through our Custom Development team.'],
   ['Is Flare an agency or a sales team?', 'Both, working as one. Our marketers make you visible and trusted online, and our sales team speaks to your prospects directly and books calls. You get one team and one monthly report instead of three vendors who never talk to each other.'],
   ['What do "ICP", "pipeline" and "outreach" mean?', 'ICP (Ideal Customer Profile) is a description of the companies and roles most likely to buy from you. Pipeline is the list of potential deals in progress. Outreach means sending personalised LinkedIn messages and emails to start conversations with the right people.'],
   ['Do I have to run paid ads?', 'No. The Outreach Engine plan uses LinkedIn, email and our sales team with zero ad spend. You can add Google, Meta, LinkedIn or ChatGPT ads at any time.'],
   ['Which countries do you work in?', 'We work with clients across India, the UAE and the US, and can target buyers in any country where your customers are. Our team is based in Bengaluru, India.'],
-  ['How do I get started?', 'Book a 30-minute strategy call. We look at your current situation, recommend a plan, and send a written proposal within two working days — no commitment required.'],
+  ['How do I get started?', 'Book a 30-minute strategy call. We look at your current situation, recommend a plan, and send a written proposal within two working days - no commitment required.'],
 ]
 
 export default function HomePage() {
@@ -79,24 +79,24 @@ export default function HomePage() {
 
       {/* ── HERO ── */}
       <section className="hero-immersive" aria-labelledby="home-h1">
-        {/* 3D loop hero (legacy): <HeroStage /> from '@/components/HeroStage' — disconnected, kept for reuse */}
+        {/* 3D loop hero (legacy): <HeroStage /> from '@/components/HeroStage' - disconnected, kept for reuse */}
         <div className="hero-glow" aria-hidden="true" />
         <div className="wrap hero-imm-inner">
 
-          {/* Eyebrow — tells who it's for and where */}
+          {/* Eyebrow - tells who it's for and where */}
           <p className="hero-kicker">
             <span className="live-dot" aria-hidden="true" />
-            B2B sales and marketing — India
+            B2B sales and marketing - India
           </p>
 
-          {/* H1 — clear outcome */}
+          {/* H1 - clear outcome */}
           <h1 id="home-h1">
             <span className="line">Your Complete B2B</span>{' '}
             <span className="line">Sales, Marketing &amp;</span>{' '}
             <span className="line">Technology Growth Partner.</span>
           </h1>
 
-          {/* Subhead — explains how */}
+          {/* Subhead - explains how */}
           <p className="lead">
             From qualified lead generation and sales appointments to SEO, performance marketing, AI automation, and custom software development, Flare Technologies helps businesses attract, engage, and convert customers.
           </p>
@@ -108,7 +108,7 @@ export default function HomePage() {
           </div>
           <p className="hero-commit">30 minutes &middot; we review your pipeline &middot; written proposal within two working days</p>
 
-          {/* Plan names — one-line row, no-ad-spend first */}
+          {/* Plan names - one-line row, no-ad-spend first */}
           <div className="hero-plans-row" aria-label="Plans">
             {plans.map((p, i) => (
               <span key={i} className="hero-plan-chip">
@@ -131,10 +131,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── WHAT WE DO — moved up from FAQ ── */}
+      {/* ── WHAT WE DO - moved up from FAQ ── */}
       <section className="section what-we-do" aria-labelledby="wwd-h">
         <div className="wrap split">
-          <h2 id="wwd-h" className="reveal">One team. Sales, marketing and software — run as a system.</h2>
+          <h2 id="wwd-h" className="reveal">One team. Sales, marketing and software - run as a system.</h2>
           <div className="reveal">
             <p className="big">Most founders hire a lead-gen vendor, an ad agency and an SEO freelancer who never talk to each other. The leads go cold. The follow-up never happens. You still chase everything yourself.</p>
             <p className="big">Flare replaces that with one team that owns every step: finding the right buyers, making you visible online, running outreach and ads, and booking qualified meetings in your calendar. <strong>You close and deliver.</strong></p>
@@ -143,12 +143,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS — scrollytelling ── */}
+      {/* ── HOW IT WORKS - scrollytelling ── */}
       <section className="scrolly" id="system" aria-labelledby="sys-h">
         <div className="wrap scrolly-grid">
           <div className="scrolly-sticky">
             <h2 id="sys-h">Seven steps. One team. Repeated every month.</h2>
-            <p className="section-lead">Each step feeds the next. When one breaks, we fix it the same week — because one team owns all of it.</p>
+            <p className="section-lead">Each step feeds the next. When one breaks, we fix it the same week - because one team owns all of it.</p>
             <figure className="scrolly-loop" aria-hidden="true">
               <LoopSvg labels={labels} id="scrolly" />
               <div className="scrolly-count">
@@ -170,7 +170,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── TWO WAYS WE HELP — doors ── */}
+      {/* ── TWO WAYS WE HELP - doors ── */}
       <section className="section" aria-labelledby="doors-h">
         <div className="wrap wide">
           <h2 id="doors-h" className="reveal">Two ways we help</h2>
@@ -184,7 +184,7 @@ export default function HomePage() {
             <Link className="door door-build spot" href="/custom-development/">
               <span className="door-k">Custom Development</span>
               <span className="door-t">We build your software</span>
-              <span className="door-d">Web and mobile apps, MVPs, ERP, AI automation and cloud — by a team with 7 years of experience and 19 products shipped across fintech, enterprise and consumer.</span>
+              <span className="door-d">Web and mobile apps, MVPs, ERP, AI automation and cloud - by a team with 7 years of experience and 19 products shipped across fintech, enterprise and consumer.</span>
               <span className="door-go">Explore Custom Development</span>
             </Link>
           </div>
@@ -195,7 +195,7 @@ export default function HomePage() {
       <section className="section alt" aria-labelledby="plans-h">
         <div className="wrap wide">
           <h2 id="plans-h" className="reveal">Three plans, starting from no ad spend</h2>
-          <p className="section-lead">Every plan starts from the same foundation — ICP research, verified lists, LinkedIn fixes, and a sales team that books meetings. You pick how much to layer on top.</p>
+          <p className="section-lead">Every plan starts from the same foundation - ICP research, verified lists, LinkedIn fixes, and a sales team that books meetings. You pick how much to layer on top.</p>
           <ol className="plans">
             {plans.map((p, i) => (
               <li key={i} className="spot">
@@ -219,7 +219,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── FAQs — first one open by default ── */}
+      {/* ── FAQs - first one open by default ── */}
       <FaqSection faqs={homeFaqs} firstOpen />
 
       {/* ── CTA ── */}

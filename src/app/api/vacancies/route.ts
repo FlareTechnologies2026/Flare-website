@@ -5,14 +5,14 @@ function isAdmin(req: NextRequest): boolean {
   return req.cookies.get('flare_admin')?.value === '1'
 }
 
-// GET — public: returns only open vacancies. Admin gets all.
+// GET - public: returns only open vacancies. Admin gets all.
 export async function GET(req: NextRequest) {
   const admin = isAdmin(req)
   const vacancies = await getVacancies(!admin)
   return NextResponse.json(vacancies)
 }
 
-// POST — admin only: create a new vacancy
+// POST - admin only: create a new vacancy
 export async function POST(req: NextRequest) {
   if (!isAdmin(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 export default function AdminLoginPage() {
   const router = useRouter()
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -13,16 +14,21 @@ export default function AdminLoginPage() {
     e.preventDefault()
     setError('')
     setLoading(true)
-    const r = await fetch('/api/admin/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    })
-    if (r.ok) {
-      router.push('/admin/')
-      router.refresh()
-    } else {
-      setError('Wrong password. Try again.')
+    try {
+      const r = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
+      if (r.ok) {
+        router.push('/admin/')
+        router.refresh()
+      } else {
+        const data = await r.json().catch(() => null)
+        setError(r.status === 401 ? 'Wrong password. Try again.' : (data?.error || `Login failed (${r.status}).`))
+      }
+    } catch {
+      setError('Could not reach the login endpoint. Is the dev server running?')
     }
     setLoading(false)
   }
@@ -42,19 +48,34 @@ export default function AdminLoginPage() {
           </div>
         )}
 
-        <input
-          type="password"
-          placeholder="Enter password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          autoFocus
-          required
-          style={{
-            width: '100%', padding: '12px 14px', background: '#151A20',
-            border: '1px solid #353D47', borderRadius: 8, color: '#fff',
-            fontSize: 16, marginBottom: 12, outline: 'none', boxSizing: 'border-box',
-          }}
-        />
+        <div style={{ position: 'relative', marginBottom: 12 }}>
+          <input
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Enter password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            autoFocus
+            required
+            style={{
+              width: '100%', padding: '12px 14px', background: '#151A20',
+              border: '1px solid #353D47', borderRadius: 8, color: '#fff',
+              fontSize: 16, outline: 'none', boxSizing: 'border-box', paddingRight: 44,
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(v => !v)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            title={showPassword ? 'Hide password' : 'Show password'}
+            style={{
+              position: 'absolute', right: 6, top: '50%', transform: 'translateY(-50%)',
+              background: 'none', border: 'none', cursor: 'pointer',
+              fontSize: 16, color: '#B2BBC6', padding: '6px 8px', lineHeight: 1,
+            }}
+          >
+            {showPassword ? '🙈' : '👁'}
+          </button>
+        </div>
         <button
           type="submit"
           disabled={loading}

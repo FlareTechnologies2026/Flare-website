@@ -90,7 +90,7 @@ function ApplyModal({ vacancy, onClose }: ApplyModalProps) {
         setSubmitting(false)
         return
       }
-      // Success — redirect to job-application thank-you
+      // Success - redirect to job-application thank-you
       router.push('/thank-you-application')
     } catch {
       setError('Network error. Please check your connection and try again.')
@@ -415,7 +415,7 @@ export default function CareersClient({ page, vacancies }: Props) {
             <div className="vacancies-empty">
               <p>
                 No open roles right now. We hire for growth, outreach, sales, design and
-                engineering — send your CV to{' '}
+                engineering - send your CV to{' '}
                 <a href="mailto:marketing@flaretechnologies.in">marketing@flaretechnologies.in</a>{' '}
                 and we&apos;ll keep you in mind.
               </p>

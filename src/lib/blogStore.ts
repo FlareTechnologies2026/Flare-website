@@ -12,6 +12,9 @@ export interface BlogPost {
   blocks: ContentBlock[]
   coverImage?: string
   author: string
+  authorLinkedIn?: string
+  authorInstagram?: string
+  companyInstagram?: string
   publishedAt: string
   category: string
   metaTitle?: string
@@ -61,6 +64,9 @@ function rowToPost(row: any): BlogPost {
     blocks: row.blocks || [],
     coverImage: row.cover_image,
     author: row.author,
+    authorLinkedIn: row.author_linkedin || undefined,
+    authorInstagram: row.author_instagram || undefined,
+    companyInstagram: row.company_instagram || undefined,
     publishedAt: row.published_at,
     category: row.category,
     metaTitle: row.meta_title,
@@ -79,6 +85,9 @@ function postToRow(post: Partial<BlogPost>): any {
   if (post.blocks !== undefined) row.blocks = post.blocks
   if (post.coverImage !== undefined) row.cover_image = post.coverImage
   if (post.author !== undefined) row.author = post.author
+  if (post.authorLinkedIn !== undefined) row.author_linkedin = post.authorLinkedIn
+  if (post.authorInstagram !== undefined) row.author_instagram = post.authorInstagram
+  if (post.companyInstagram !== undefined) row.company_instagram = post.companyInstagram
   if (post.publishedAt !== undefined) row.published_at = post.publishedAt
   if (post.category !== undefined) row.category = post.category
   if (post.metaTitle !== undefined) row.meta_title = post.metaTitle

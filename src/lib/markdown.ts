@@ -1,4 +1,4 @@
-// Mini-markdown parser — port of the Python md() function in build.py
+// Mini-markdown parser - port of the Python md() function in build.py
 
 // These are imported at call-time to avoid circular deps
 let _steps: [string, string][] | null = null
