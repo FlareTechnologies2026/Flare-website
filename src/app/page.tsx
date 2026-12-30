@@ -118,15 +118,6 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Published India pricing in the top half — mobile visitors often
-              do not scroll past halfway, and buyers/AI answers need a citable
-              price without hunting. Links go to the India money pages. */}
-          <p className="hero-pricing">
-            <Link href="/india/b2b-lead-generation-company/">Lead Generation &amp; Sales Appointments: ₹75,000/month</Link>
-            {' · '}
-            <Link href="/india/b2b-marketing-agency/">Full Growth System: ₹1,35,000/month</Link>
-            {' in India'}
-          </p>
 
         </div>
       </section>
