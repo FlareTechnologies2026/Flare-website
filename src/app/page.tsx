@@ -36,7 +36,22 @@ const plans = [
 ]
 
 import LogoMarquee from '@/components/LogoMarquee'
-  const industries = ['B2B SaaS & AI','Cybersecurity','Fintech & remittance','Construction & interiors','Real estate','Manufacturing','Trade & logistics','Food & FMCG','Beauty & wellness','Consumer apps']
+  // Every industry name is a link (Clarity, 29 Dec 2026: 'Fintech & remittance'
+  // was tapped 3x on mobile with no navigation — dead clicks).
+  // Five industries have dedicated pages; the rest link to the closest proof
+  // or service page until their own industry pages are built.
+  const industries: [string, string][] = [
+    ['B2B SaaS & AI', '/industries/b2b-saas/'],
+    ['Cybersecurity', '/case-studies/'],
+    ['Fintech & remittance', '/industries/fintech/'],
+    ['Construction & interiors', '/industries/construction/'],
+    ['Real estate', '/industries/real-estate/'],
+    ['Manufacturing', '/industries/manufacturing/'],
+    ['Trade & logistics', '/case-studies/'],
+    ['Food & FMCG', '/case-studies/'],
+    ['Beauty & wellness', '/case-studies/'],
+    ['Consumer apps', '/paid-ads/app-install-campaigns/'],
+  ]
 
 // First FAQ open by default — moved "What does Flare do?" to top and marked open
 const homeFaqs: [string, string][] = [
@@ -49,7 +64,14 @@ const homeFaqs: [string, string][] = [
 ]
 
 export default function HomePage() {
-  const marquee = industries.map((x, i) => <li key={i}>{x}</li>)
+  const marquee = industries.map(([name, href], i) => (
+    <li key={i}><Link href={href}>{name}</Link></li>
+  ))
+  // Duplicate loop for the marquee animation: hidden from assistive tech and
+  // removed from tab order so each industry is one tab stop, not two.
+  const marqueeDuplicate = industries.map(([name, href], i) => (
+    <li key={i}><Link href={href} tabIndex={-1}>{name}</Link></li>
+  ))
 
   return (
     <>
@@ -96,7 +118,16 @@ export default function HomePage() {
             ))}
           </div>
 
-          
+          {/* Published India pricing in the top half — mobile visitors often
+              do not scroll past halfway, and buyers/AI answers need a citable
+              price without hunting. Links go to the India money pages. */}
+          <p className="hero-pricing">
+            <Link href="/india/b2b-lead-generation-company/">Lead Generation &amp; Sales Appointments: ₹75,000/month</Link>
+            {' · '}
+            <Link href="/india/b2b-marketing-agency/">Full Growth System: ₹1,35,000/month</Link>
+            {' in India'}
+          </p>
+
         </div>
       </section>
 
@@ -105,7 +136,7 @@ export default function HomePage() {
       <section className="marquee-band" aria-label="Industries we have worked in">
         <div className="marquee">
           <ul>{marquee}</ul>
-          <ul aria-hidden="true">{marquee}</ul>
+          <ul aria-hidden="true">{marqueeDuplicate}</ul>
         </div>
       </section>
 
