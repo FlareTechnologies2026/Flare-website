@@ -13,7 +13,7 @@ export interface BlogPost {
   coverImage?: string
   author: string
   authorLinkedIn?: string
-  authorInstagram?: string
+  companyLinkedIn?: string
   companyInstagram?: string
   publishedAt: string
   category: string
@@ -65,7 +65,7 @@ function rowToPost(row: any): BlogPost {
     coverImage: row.cover_image,
     author: row.author,
     authorLinkedIn: row.author_linkedin || undefined,
-    authorInstagram: row.author_instagram || undefined,
+    companyLinkedIn: row.company_linkedin || undefined,
     companyInstagram: row.company_instagram || undefined,
     publishedAt: row.published_at,
     category: row.category,
@@ -86,7 +86,7 @@ function postToRow(post: Partial<BlogPost>): any {
   if (post.coverImage !== undefined) row.cover_image = post.coverImage
   if (post.author !== undefined) row.author = post.author
   if (post.authorLinkedIn !== undefined) row.author_linkedin = post.authorLinkedIn
-  if (post.authorInstagram !== undefined) row.author_instagram = post.authorInstagram
+  if (post.companyLinkedIn !== undefined) row.company_linkedin = post.companyLinkedIn
   if (post.companyInstagram !== undefined) row.company_instagram = post.companyInstagram
   if (post.publishedAt !== undefined) row.published_at = post.publishedAt
   if (post.category !== undefined) row.category = post.category

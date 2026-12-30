@@ -17,7 +17,7 @@ const emptyCaseForm: CaseForm = {
 
 interface BlogForm {
   slug: string; title: string; excerpt: string; blocks: ContentBlock[]
-  coverImage: string; author: string; authorLinkedIn: string; authorInstagram: string; companyInstagram: string
+  coverImage: string; author: string; authorLinkedIn: string; companyLinkedIn: string; companyInstagram: string
   publishedAt: string; category: string
   metaTitle: string; metaDesc: string; ogImage: string; published: boolean
 }
@@ -25,7 +25,7 @@ const emptyBlogForm: BlogForm = {
   slug: '', title: '', excerpt: '',
   blocks: [{ type: 'section', heading: '', body: '' }],
   coverImage: '', author: 'Flare Technologies',
-  authorLinkedIn: '', authorInstagram: '', companyInstagram: '',
+  authorLinkedIn: '', companyLinkedIn: '', companyInstagram: '',
   publishedAt: new Date().toISOString().split('T')[0],
   category: 'B2B Marketing', metaTitle: '', metaDesc: '', ogImage: '', published: false,
 }
@@ -206,7 +206,7 @@ export default function AdminPage() {
       slug: p.slug, title: p.title, excerpt: p.excerpt,
       blocks: p.blocks?.length ? p.blocks : [{ type: 'section', heading: '', body: '' }],
       coverImage: p.coverImage || '', author: p.author,
-      authorLinkedIn: p.authorLinkedIn || '', authorInstagram: p.authorInstagram || '', companyInstagram: p.companyInstagram || '',
+      authorLinkedIn: p.authorLinkedIn || '', companyLinkedIn: p.companyLinkedIn || '', companyInstagram: p.companyInstagram || '',
       publishedAt: p.publishedAt.split('T')[0], category: p.category,
       metaTitle: p.metaTitle || '', metaDesc: p.metaDesc || '',
       ogImage: p.ogImage || '', published: p.published,
@@ -233,7 +233,7 @@ export default function AdminPage() {
   const handleSaveBlog = async (e: React.FormEvent) => {
     e.preventDefault(); setSaving(true); setMsg('')
     const cleanBlocks = blogForm.blocks.filter(b => b.type === 'section' ? (b.heading || b.body) : (b.question || b.answer))
-    const payload = { ...blogForm, blocks: cleanBlocks, coverImage: blogForm.coverImage || undefined, ogImage: blogForm.ogImage || undefined, authorLinkedIn: blogForm.authorLinkedIn || undefined, authorInstagram: blogForm.authorInstagram || undefined, companyInstagram: blogForm.companyInstagram || undefined, metaTitle: blogForm.metaTitle || blogForm.title, metaDesc: blogForm.metaDesc || blogForm.excerpt, publishedAt: new Date(blogForm.publishedAt).toISOString() }
+    const payload = { ...blogForm, blocks: cleanBlocks, coverImage: blogForm.coverImage || undefined, ogImage: blogForm.ogImage || undefined, authorLinkedIn: blogForm.authorLinkedIn || undefined, companyLinkedIn: blogForm.companyLinkedIn || undefined, companyInstagram: blogForm.companyInstagram || undefined, metaTitle: blogForm.metaTitle || blogForm.title, metaDesc: blogForm.metaDesc || blogForm.excerpt, publishedAt: new Date(blogForm.publishedAt).toISOString() }
     try {
       const r = editingPost
         ? await fetch(`/api/blog/${editingPost.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
@@ -484,17 +484,17 @@ export default function AdminPage() {
                 <div>
                   <label style={lbl}>Author LinkedIn URL</label>
                   <input value={blogForm.authorLinkedIn} onChange={e => setBlogForm(f => ({ ...f, authorLinkedIn: e.target.value }))} placeholder="https://www.linkedin.com/in/username" style={inp} />
-                  <p style={hint}>Shown as the author's LinkedIn link on the post.</p>
+                  <p style={hint}>Author's personal LinkedIn profile.</p>
                 </div>
                 <div>
-                  <label style={lbl}>Author Instagram URL</label>
-                  <input value={blogForm.authorInstagram} onChange={e => setBlogForm(f => ({ ...f, authorInstagram: e.target.value }))} placeholder="https://www.instagram.com/username" style={inp} />
-                  <p style={hint}>Author's personal Instagram profile.</p>
+                  <label style={lbl}>Company LinkedIn URL</label>
+                  <input value={blogForm.companyLinkedIn} onChange={e => setBlogForm(f => ({ ...f, companyLinkedIn: e.target.value }))} placeholder="https://www.linkedin.com/company/flaretechnologiespvtltd" style={inp} />
+                  <p style={hint}>Leave blank to use Flare's company page.</p>
                 </div>
                 <div>
                   <label style={lbl}>Company Instagram URL</label>
                   <input value={blogForm.companyInstagram} onChange={e => setBlogForm(f => ({ ...f, companyInstagram: e.target.value }))} placeholder="https://www.instagram.com/flare_technologies" style={inp} />
-                  <p style={hint}>Company page link. Leave blank to use the Flare company page.</p>
+                  <p style={hint}>Leave blank to use the Flare Instagram page.</p>
                 </div>
               </div>
               {/* content blocks */}

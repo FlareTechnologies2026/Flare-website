@@ -19,7 +19,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     coverImage: body.coverImage || undefined,
     author: body.author,
     authorLinkedIn: body.authorLinkedIn || undefined,
-    authorInstagram: body.authorInstagram || undefined,
+    companyLinkedIn: body.companyLinkedIn || undefined,
     companyInstagram: body.companyInstagram || undefined,
     publishedAt: body.publishedAt,
     category: body.category,
