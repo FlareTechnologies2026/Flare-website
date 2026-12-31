@@ -56,8 +56,6 @@ export default async function BlogIndexPage() {
                         <a href={post.authorLinkedIn} target="_blank" rel="noopener noreferrer">{post.author}</a>
                       ) : post.author}
                     </span>
-                    <a href={post.companyLinkedIn || 'https://www.linkedin.com/company/flaretechnologiespvtltd/'} target="_blank" rel="noopener noreferrer" className="blog-card-social">Flare LinkedIn</a>
-                    <a href={post.companyInstagram || 'https://www.instagram.com/flare_technologies/'} target="_blank" rel="noopener noreferrer" className="blog-card-social">Flare IG</a>
                   </p>
                   <h2 className="blog-card-title">
                     <Link href={`/blog/${post.slug}/`}>{post.title}</Link>
