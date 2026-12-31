@@ -17,17 +17,18 @@ const emptyCaseForm: CaseForm = {
 
 interface BlogForm {
   slug: string; title: string; excerpt: string; blocks: ContentBlock[]
-  coverImage: string; author: string; authorLinkedIn: string; companyLinkedIn: string; companyInstagram: string
-  publishedAt: string; category: string
+  coverImage: string; coverImageAlt: string; author: string; authorLinkedIn: string; companyLinkedIn: string; companyInstagram: string
+  publishedAt: string; updatedAt: string; category: string; primaryKeyword: string
   metaTitle: string; metaDesc: string; ogImage: string; published: boolean
 }
 const emptyBlogForm: BlogForm = {
   slug: '', title: '', excerpt: '',
   blocks: [{ type: 'section', heading: '', body: '' }],
-  coverImage: '', author: 'Flare Technologies',
+  coverImage: '', coverImageAlt: '', author: 'Flare Technologies',
   authorLinkedIn: '', companyLinkedIn: '', companyInstagram: '',
   publishedAt: new Date().toISOString().split('T')[0],
-  category: 'B2B Marketing', metaTitle: '', metaDesc: '', ogImage: '', published: false,
+  updatedAt: '', category: 'B2B Marketing', primaryKeyword: '',
+  metaTitle: '', metaDesc: '', ogImage: '', published: false,
 }
 
 interface VacancyForm {
@@ -205,9 +206,10 @@ export default function AdminPage() {
     setBlogForm({
       slug: p.slug, title: p.title, excerpt: p.excerpt,
       blocks: p.blocks?.length ? p.blocks : [{ type: 'section', heading: '', body: '' }],
-      coverImage: p.coverImage || '', author: p.author,
+      coverImage: p.coverImage || '', coverImageAlt: p.coverImageAlt || '', author: p.author,
       authorLinkedIn: p.authorLinkedIn || '', companyLinkedIn: p.companyLinkedIn || '', companyInstagram: p.companyInstagram || '',
-      publishedAt: p.publishedAt.split('T')[0], category: p.category,
+      publishedAt: p.publishedAt.split('T')[0], updatedAt: p.updatedAt ? p.updatedAt.split('T')[0] : '',
+      category: p.category, primaryKeyword: p.primaryKeyword || '',
       metaTitle: p.metaTitle || '', metaDesc: p.metaDesc || '',
       ogImage: p.ogImage || '', published: p.published,
     })
@@ -233,7 +235,7 @@ export default function AdminPage() {
   const handleSaveBlog = async (e: React.FormEvent) => {
     e.preventDefault(); setSaving(true); setMsg('')
     const cleanBlocks = blogForm.blocks.filter(b => b.type === 'section' ? (b.heading || b.body) : (b.question || b.answer))
-    const payload = { ...blogForm, blocks: cleanBlocks, coverImage: blogForm.coverImage || undefined, ogImage: blogForm.ogImage || undefined, authorLinkedIn: blogForm.authorLinkedIn || undefined, companyLinkedIn: blogForm.companyLinkedIn || undefined, companyInstagram: blogForm.companyInstagram || undefined, metaTitle: blogForm.metaTitle || blogForm.title, metaDesc: blogForm.metaDesc || blogForm.excerpt, publishedAt: new Date(blogForm.publishedAt).toISOString() }
+    const payload = { ...blogForm, blocks: cleanBlocks, coverImage: blogForm.coverImage || undefined, coverImageAlt: blogForm.coverImageAlt || undefined, ogImage: blogForm.ogImage || undefined, authorLinkedIn: blogForm.authorLinkedIn || undefined, companyLinkedIn: blogForm.companyLinkedIn || undefined, companyInstagram: blogForm.companyInstagram || undefined, primaryKeyword: blogForm.primaryKeyword || undefined, updatedAt: blogForm.updatedAt ? new Date(blogForm.updatedAt).toISOString() : undefined, metaTitle: blogForm.metaTitle || blogForm.title, metaDesc: blogForm.metaDesc || blogForm.excerpt, publishedAt: new Date(blogForm.publishedAt).toISOString() }
     try {
       const r = editingPost
         ? await fetch(`/api/blog/${editingPost.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
@@ -467,18 +469,30 @@ export default function AdminPage() {
               </div>
               <label style={lbl}>Excerpt</label>
               <textarea value={blogForm.excerpt} onChange={e => setBlogForm(f => ({ ...f, excerpt: e.target.value }))} rows={2} placeholder="1-2 sentence summary." style={{ ...inp, resize: 'vertical' }} required />
+              <label style={lbl}>Primary keyword / focus phrase <span style={{ color: '#646F7E', fontWeight: 400 }}>(the main search term this post targets)</span></label>
+              <input value={blogForm.primaryKeyword} onChange={e => setBlogForm(f => ({ ...f, primaryKeyword: e.target.value }))} placeholder="e.g. B2B lead generation India" style={inp} />
+              <p style={hint}>Use this phrase naturally in the title, H1, first paragraph and meta description. Do not repeat it unnaturally.</p>
               <label style={lbl}>Cover image</label>
               <input value={coverImgName} onChange={e => setCoverName(e.target.value)} placeholder="Image name for SEO e.g. b2b-lead-india" style={{ ...inp, marginBottom: 8 }} />
               <p style={hint}>Name your image (no spaces, no .jpg). Then upload below.</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
                 <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={e => { const f = e.target.files?.[0]; if (f) handleImageUpload(f, 'cover') }} />
                 <button type="button" onClick={() => fileInputRef.current?.click()} style={{ ...btnG, fontSize: 14, padding: '8px 16px' }} disabled={uploadingImg}>{uploadingImg ? 'Uploading…' : '📷 Upload image'}</button>
                 {blogForm.coverImage && <span style={{ fontSize: 13, color: '#34C283' }}>✓ Uploaded <button type="button" onClick={() => setBlogForm(f => ({ ...f, coverImage: '' }))} style={{ background: 'none', border: 'none', color: '#F4140C', cursor: 'pointer', marginLeft: 6 }}>✕</button></span>}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
+              {blogForm.coverImage && (<>
+                <label style={lbl}>Cover image alt text <span style={{ color: '#646F7E', fontWeight: 400 }}>(describe the image for Google and screen readers)</span></label>
+                <input value={blogForm.coverImageAlt} onChange={e => setBlogForm(f => ({ ...f, coverImageAlt: e.target.value }))} placeholder="e.g. B2B lead generation dashboard showing qualified leads pipeline" style={{ ...inp, marginBottom: 16 }} />
+              </>)}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 16 }}>
                 <div><label style={lbl}>Author</label><input value={blogForm.author} onChange={e => setBlogForm(f => ({ ...f, author: e.target.value }))} style={inp} /></div>
                 <div><label style={lbl}>Category</label><input value={blogForm.category} onChange={e => setBlogForm(f => ({ ...f, category: e.target.value }))} style={inp} /></div>
                 <div><label style={lbl}>Publish date</label><input type="date" value={blogForm.publishedAt} onChange={e => setBlogForm(f => ({ ...f, publishedAt: e.target.value }))} style={inp} /></div>
+                <div>
+                  <label style={lbl}>Last updated <span style={{ color: '#646F7E', fontWeight: 400 }}>(if revised)</span></label>
+                  <input type="date" value={blogForm.updatedAt} onChange={e => setBlogForm(f => ({ ...f, updatedAt: e.target.value }))} style={inp} />
+                  <p style={hint}>Set this when you materially update the article.</p>
+                </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
                 <div>
@@ -548,6 +562,29 @@ export default function AdminPage() {
                   {blogForm.ogImage && <span style={{ fontSize: 13, color: '#34C283' }}>✓ Uploaded <button type="button" onClick={() => setBlogForm(f => ({ ...f, ogImage: '' }))} style={{ background: 'none', border: 'none', color: '#F4140C', cursor: 'pointer', marginLeft: 6 }}>✕</button></span>}
                 </div>
               </div>
+              {/* Pre-publish checklist */}
+              <div style={{ background: '#0B0E12', border: '1px solid #353D47', borderRadius: 10, padding: 20, marginTop: 24 }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: '#F5B70F', margin: '0 0 14px' }}>✅ Pre-publish checklist</p>
+                {[
+                  'Primary keyword used naturally in title, H1 and first paragraph',
+                  'Meta title is unique and under 60 characters',
+                  'Meta description is unique and under 160 characters',
+                  'URL slug is short and readable (no /blog/ prefix)',
+                  'Cover image uploaded with descriptive alt text',
+                  'Article answers the main question clearly near the beginning',
+                  'All facts, stats and dates verified from primary sources',
+                  'Internal links to relevant Flare service pages included in content',
+                  'FAQs added for genuine follow-up questions',
+                  'Grammar, mobile readability and CTA reviewed',
+                  'After publishing: test the live URL and submit to Google Search Console',
+                ].map((item, i) => (
+                  <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 8 }}>
+                    <span style={{ color: '#34C283', flexShrink: 0, marginTop: 1 }}>□</span>
+                    <span style={{ fontSize: 13, color: '#B2BBC6', lineHeight: 1.5 }}>{item}</span>
+                  </div>
+                ))}
+              </div>
+
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 24 }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 15, color: '#fff' }}>
                   <input type="checkbox" checked={blogForm.published} onChange={e => setBlogForm(f => ({ ...f, published: e.target.checked }))} style={{ width: 18, height: 18, accentColor: '#34C283' }} />

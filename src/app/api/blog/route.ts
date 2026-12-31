@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json()
-  const { slug, title, excerpt, blocks, coverImage, author, authorLinkedIn, companyLinkedIn, companyInstagram, publishedAt, category, metaTitle, metaDesc, ogImage, published } = body
+  const { slug, title, excerpt, blocks, coverImage, coverImageAlt, author, authorLinkedIn, companyLinkedIn, companyInstagram, primaryKeyword, publishedAt, updatedAt, category, metaTitle, metaDesc, ogImage, published } = body
 
   if (!slug || !title || !excerpt) {
     return NextResponse.json({ error: 'Title, slug and excerpt are required' }, { status: 400 })
@@ -34,17 +34,26 @@ export async function POST(req: NextRequest) {
     excerpt,
     blocks: blocks || [],
     coverImage: coverImage || undefined,
+    coverImageAlt: coverImageAlt || undefined,
     author: author || 'Flare Technologies',
     authorLinkedIn: authorLinkedIn || undefined,
     companyLinkedIn: companyLinkedIn || undefined,
     companyInstagram: companyInstagram || undefined,
+    primaryKeyword: primaryKeyword || undefined,
     publishedAt: publishedAt || new Date().toISOString(),
+    updatedAt: updatedAt || undefined,
     category: category || 'General',
     metaTitle: metaTitle || title,
     metaDesc: metaDesc || excerpt,
     ogImage: ogImage || coverImage || '/assets/og-image.png',
     published: published ?? false,
   })
+
+  // Ping Google to re-crawl the sitemap whenever a post is published
+  if (published) {
+    fetch('https://www.google.com/ping?sitemap=https://www.flaretechnologies.in/sitemap.xml')
+      .catch(() => {}) // fire-and-forget, never block the response
+  }
 
   return NextResponse.json(entry, { status: 201 })
 }

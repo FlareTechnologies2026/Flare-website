@@ -17,11 +17,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     excerpt: body.excerpt,
     blocks: body.blocks || [],
     coverImage: body.coverImage || undefined,
+    coverImageAlt: body.coverImageAlt || undefined,
     author: body.author,
     authorLinkedIn: body.authorLinkedIn || undefined,
     companyLinkedIn: body.companyLinkedIn || undefined,
     companyInstagram: body.companyInstagram || undefined,
+    primaryKeyword: body.primaryKeyword || undefined,
     publishedAt: body.publishedAt,
+    updatedAt: body.updatedAt || undefined,
     category: body.category,
     metaTitle: body.metaTitle || body.title,
     metaDesc: body.metaDesc || body.excerpt,
@@ -30,6 +33,13 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   })
 
   if (!updated) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+  // Ping Google when a post is published or updated
+  if (body.published) {
+    fetch('https://www.google.com/ping?sitemap=https://www.flaretechnologies.in/sitemap.xml')
+      .catch(() => {})
+  }
+
   return NextResponse.json(updated)
 }
 

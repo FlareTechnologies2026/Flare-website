@@ -41,7 +41,7 @@ export default async function BlogIndexPage() {
                 {post.coverImage && (
                   <Link href={`/blog/${post.slug}/`} tabIndex={-1}>
                     <div className="blog-card-img">
-                      <Image src={post.coverImage} alt={post.title} width={720} height={400}
+                      <Image src={post.coverImage} alt={post.coverImageAlt || post.title} width={720} height={400}
                         style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
                     </div>
                   </Link>
