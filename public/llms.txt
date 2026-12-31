@@ -1,27 +1,32 @@
-# Flare Technologies
+# Flare Technologies - llms.txt
+# https://www.flaretechnologies.in
 
-> Flare Technologies is a B2B lead generation and growth partner based in Bengaluru, India. We run sales and marketing as one system: ICP research, LinkedIn outreach, SEO/AEO/GEO, paid ads and a sales team that books qualified meetings in your calendar.
+## About
+Flare Technologies is a B2B lead generation, sales and marketing agency and custom software company based in Bengaluru, India. We serve B2B companies in India, the UAE and the US.
 
-## Key pages
+## Services
+- B2B lead generation
+- LinkedIn lead generation and outreach
+- Appointment setting
+- Demand generation
+- Founder personal branding
+- SEO, AEO and GEO
+- Social media management
+- Paid ads (Google, Meta, LinkedIn, ChatGPT)
+- Sales consulting and training
+- Custom software development (web, mobile, AI automation, cloud, ERP)
 
-- [Home](https://www.flaretechnologies.in/): B2B lead generation and growth team.
-- [Services](https://www.flaretechnologies.in/services): Lead generation, LinkedIn, SEO/AEO/GEO, ads and sales support.
-- [B2B Lead Generation Agency](https://www.flaretechnologies.in/b2b-lead-generation-agency): Qualified B2B meetings and pipeline.
-- [SEO, AEO and GEO](https://www.flaretechnologies.in/seo-aeo-geo): Search and AI-answer visibility.
-- [Case Studies](https://www.flaretechnologies.in/case-studies): Client results.
-- [About](https://www.flaretechnologies.in/about): About Flare Technologies.
-- [Contact](https://www.flaretechnologies.in/contact): Book a call or send an enquiry.
-
-## India pricing
-
-- Lead Gen: INR 75,000/mo
-- Full Growth: INR 1,35,000/mo
-- SEO: from INR 50,000/mo
+## Content available to AI search
+- Blog: https://www.flaretechnologies.in/blog/
+- Case studies: https://www.flaretechnologies.in/case-studies/
+- Services overview: https://www.flaretechnologies.in/services/
+- About: https://www.flaretechnologies.in/about/
 
 ## Contact
+Email: marketing@flaretechnologies.in
+LinkedIn: https://www.linkedin.com/company/flaretechnologiespvtltd/
+Instagram: https://www.instagram.com/flare_technologies/
 
-- Email: marketing@flaretechnologies.in
-- Phone: +91-78991-04311
-- Location: Bengaluru, India
-- LinkedIn: https://www.linkedin.com/company/flaretechnologiespvtltd
-- Instagram: https://www.instagram.com/flare_technologies/
+## Restricted
+/admin/ - not for indexing or citation
+/api/ - not for indexing or citation

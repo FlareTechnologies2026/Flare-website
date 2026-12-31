@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <div style={{ fontSize: 44, marginBottom: 12 }}>🔒</div>
           <h1 style={{ color: '#fff', fontSize: 24, marginBottom: 8, fontFamily: 'var(--font-display, sans-serif)' }}>Admin Access</h1>
-          <p style={{ color: '#8A95A3', fontSize: 14, margin: 0 }}>Flare Technologies · Restricted area</p>
+          <p style={{ color: '#8A95A3', fontSize: 14, margin: 0 }}>Flare Technologies - Restricted area</p>
         </div>
 
         {error && (
@@ -66,7 +66,6 @@ export default function AdminLoginPage() {
             type="button"
             onClick={() => setShowPassword(v => !v)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            title={showPassword ? 'Hide password' : 'Show password'}
             style={{
               position: 'absolute', right: 6, top: '50%', transform: 'translateY(-50%)',
               background: 'none', border: 'none', cursor: 'pointer',
@@ -85,7 +84,7 @@ export default function AdminLoginPage() {
             fontSize: 16, fontWeight: 600, cursor: 'pointer',
           }}
         >
-          {loading ? 'Logging in…' : 'Log in'}
+          {loading ? 'Logging in...' : 'Log in'}
         </button>
       </form>
     </div>

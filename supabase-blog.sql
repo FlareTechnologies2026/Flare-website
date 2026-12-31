@@ -22,6 +22,9 @@ create table if not exists blog_posts (
 alter table blog_posts add column if not exists author_linkedin   text;
 alter table blog_posts add column if not exists company_linkedin  text;
 alter table blog_posts add column if not exists company_instagram text;
+alter table blog_posts add column if not exists cover_image_alt   text;
+alter table blog_posts add column if not exists updated_at        timestamptz;
+alter table blog_posts add column if not exists primary_keyword   text;
 
 -- Allow public read of published posts (no auth required).
 alter table blog_posts enable row level security;
