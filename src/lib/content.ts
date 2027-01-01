@@ -1594,7 +1594,7 @@ Every block feeds the others: ads warm up the accounts outreach messages, conten
 
 If you only need meetings, [Lead Generation and Sales Appointments](/india/b2b-lead-generation-company/) is **₹75,000 per month**. Both are connected packages priced as packages - no discount bundles, no revenue-share arrangements, no cheap line items that leave the hard parts undone. Most agencies in India hide pricing until the third call; we publish ours so you can qualify us before we talk.
 
-[Book a strategy call](/contact/) for a written proposal matched to your market and deal size.`],
+[Book a strategy call](/contact/) for a written proposal matched to your market and deal size. For the full breakdown, read [how much a B2B marketing agency costs in India](/blog/b2b-marketing-agency-cost-india/).`],
       ['Proof', `- **260+ qualified CISO-level leads in 45 days** for an AI security SaaS company, from an outbound system built from scratch
 - **159,000+ LinkedIn impressions and 1,300+ new followers in 90 days** for CSG Advisory
 - **3x inbound pipeline** for a Bengaluru real-estate group after lead generation and a website rebuild
@@ -1725,6 +1725,55 @@ Clicks and impressions are signals. Meetings and pipeline are results.`],
       ['Is cold outreach legal?', 'Rules differ by country. B2B outreach is generally allowed in many markets when it is relevant to the recipient\'s role and includes an easy way to opt out, but you should check the rules for each country you target.'],
     ],
     related: ['b2b-lead-generation-agency', 'linkedin-lead-generation', 'appointment-setting', 'growth-system'],
+  },
+  {
+    slug: 'blog/b2b-marketing-agency-cost-india',
+    nav_group: 'Resources',
+    kind: 'article',
+    keyword: 'b2b marketing agency cost india',
+    title: 'B2B Marketing Agency Cost in India: What Flare Charges | Flare',
+    desc: 'How much a B2B marketing agency costs in India, with Flare pricing published: Full Growth ₹1,35,000/month, lead generation ₹75,000/month, ad spend separate.',
+    h1: 'How much does a B2B marketing agency cost in India?',
+    lead: 'At Flare Technologies, a B2B marketing agency in Bengaluru, the Full Growth System costs ₹1,35,000 per month in India and Lead Generation and Sales Appointments costs ₹75,000 per month. Ad spend is separate and paid by you directly to the platforms. This page explains what each package includes, what the alternatives cost, and how to judge whether the maths works for your deal size.',
+    sections: [
+      ['The short answer: Flare pricing, published', `| Package | Price in India | What it runs | Best for |
+| [Full Growth System](/india/b2b-marketing-agency/) | ₹1,35,000/month | Lead generation and appointments, paid ads management, SEO/AEO/GEO, social media and founder branding, website and CRM fixes, weekly pipeline reporting | B2B companies that want one team accountable for marketing, sales appointments and the tech behind them |
+| [Lead Generation and Sales Appointments](/india/b2b-lead-generation-company/) | ₹75,000/month | ICP research, verified decision-maker lists, LinkedIn and email outreach, reply handling, meeting booking, weekly reporting | B2B companies that mainly need qualified meetings |
+
+Both are connected packages priced as packages. We do not sell disconnected line items, discount bundles or revenue-share arrangements, because the parts only work when they feed each other: ads warm up the accounts outreach messages, content gives prospects something credible to find, and the sales team turns replies into meetings.`],
+      ['What is not included', `- **Ad spend.** Google, Meta and LinkedIn budgets are paid by you directly to the platforms, so you always see where the money goes. Management of those campaigns is included in Full Growth.
+- **Video shooting.** We edit video; we do not shoot it.
+- **A website rebuild as a standalone line item.** Website and CRM fixes that unblock conversion are part of Full Growth; larger builds are scoped through [custom development](/custom-development/).
+- **Guaranteed meeting counts.** Anyone who guarantees meetings before seeing your market is guessing. We report replies, meetings booked, meetings held and cost per meeting every week instead.`],
+      ['How this compares with the alternatives', `| Option | Typical cost in India | What you actually get |
+| Flare Full Growth System | ₹1,35,000/month + ad spend | One in-house team: marketers, salespeople and engineers, measured on qualified meetings and pipeline |
+| Flare Lead Generation and Sales Appointments | ₹75,000/month | Outreach and appointment setting as one system, without ads, SEO and content |
+| Pay-per-meeting vendors | Roughly ₹8,000-₹25,000 per meeting | Calendar invites, which are not always qualified meetings with the right person |
+| An in-house SDR pod | Roughly ₹1-2.5 lakh/month before tools | Salaries, plus hiring, management time, data and software on top |
+| Separate vendors per channel | Varies, usually several retainers | A lead-gen vendor, an ad agency, an SEO freelancer and a social media person, each reporting their own numbers and nobody owning the full path to a booked meeting |
+
+The pay-per-meeting and in-house figures are the market ranges we already publish on our [appointment setting](/appointment-setting/) and [lead generation](/india/b2b-lead-generation-company/) pages. Treat them as context for comparison, not as quotes from those vendors.`],
+      ['How to judge whether it is worth it', `Work backwards from your deal size, not from the retainer:
+
+1. What is one new customer worth in the first year?
+2. What share of qualified meetings usually become customers for you?
+3. Divide the monthly package price by that customer value. That is how many customers a month the system has to help win to pay for itself.
+
+If one customer is worth several lakh rupees a year, a system that produces a steady flow of qualified meetings usually clears that bar. If your deal size is small or one-time, it probably does not, and you should not buy a monthly growth team. We would rather tell you that on the first call than sell you a package your maths cannot support.`],
+      ['Why we publish the price', `Most agencies in India hide pricing until the third call. Publishing ours means you can qualify us before we talk, compare us honestly with hiring in-house or splitting the work across vendors, and walk into the first call already knowing the number. The proposal after that call is matched to your market and deal size, but the package price does not change with how the call goes.
+
+Proof behind the price: 260+ qualified CISO-level leads in 45 days for an AI security SaaS company, 159,000+ LinkedIn impressions and 1,300+ new followers in 90 days for CSG Advisory, 3x inbound pipeline for a Bengaluru real-estate group, and 19 software products shipped in seven years. [See the case studies](/case-studies/).`],
+      ['Next step', `[Book a strategy call](/contact/) and you will get a clear plan in 30 minutes and a written proposal within two working days. If you only need meetings, start with [Lead Generation and Sales Appointments](/india/b2b-lead-generation-company/) at ₹75,000 per month; the foundation carries over if you move to Full Growth later.`],
+    ],
+    faqs: [
+      ['How much does Flare charge?', 'In India, the Full Growth System is ₹1,35,000 per month and Lead Generation and Sales Appointments is ₹75,000 per month. Ad spend is separate and paid directly to the platforms.'],
+      ['What does a B2B marketing agency in India cost?', 'It depends on scope. At Flare, one team running lead generation, appointments, ads management, SEO/AEO/GEO, social and founder branding, and website/CRM fixes is ₹1,35,000 per month. Lead generation alone is ₹75,000 per month. Pay-per-meeting vendors commonly charge roughly ₹8,000-₹25,000 per meeting, and an in-house SDR pod typically costs ₹1-2.5 lakh a month before tools.'],
+      ['Is ad spend included in the ₹1,35,000?', 'No. Ad spend is paid by you directly to Google, Meta or LinkedIn so you always see where it goes. Managing those campaigns is included in the Full Growth System.'],
+      ['Do you offer discounts or revenue-share pricing?', 'No. Both packages are priced as connected packages, with no discount bundles and no revenue-share arrangements.'],
+      ['Can I start with only lead generation and upgrade later?', 'Yes. Many clients start at ₹75,000 per month and move to Full Growth when they want ads, SEO and content added. The ICP, lists, LinkedIn and website foundation carries over, so nothing restarts.'],
+      ['Where is Flare based, and which cities do you serve?', 'Our team is in Bengaluru and we work with B2B companies across India, including Mumbai, Delhi, Hyderabad, Pune and Chennai.'],
+    ],
+    related: ['india/b2b-marketing-agency', 'india/b2b-lead-generation-company', 'appointment-setting', 'growth-system'],
   },
   {
     slug: 'b2b-technical-marketing',
