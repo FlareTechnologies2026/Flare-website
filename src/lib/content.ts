@@ -279,11 +279,11 @@ PAGES.push(
     slug: 'b2b-lead-generation-agency',
     nav_group: 'Lead Generation',
     kind: 'service',
-    keyword: 'b2b lead generation agency',
-    title: 'B2B Lead Generation Agency | Meetings Booked | Flare',
-    desc: 'We find your ideal buyers, reach them on LinkedIn and email, and our sales team books qualified meetings in your calendar.',
-    h1: 'B2B lead generation agency that books your sales meetings.',
-    lead: 'Flare is a B2B lead generation agency that does more than hand you a spreadsheet. We define who buys from you, find those people, start the conversation on LinkedIn and email, and our sales team books qualified meetings straight into your calendar.',
+    keyword: 'b2b lead generation agency india',
+    title: 'B2B Lead Generation Agency in India | Meetings Booked - Flare',
+    desc: 'B2B lead generation agency in India: verified decision-makers, LinkedIn and email outreach, human follow-up and qualified meetings booked. From ₹75,000/month.',
+    h1: 'B2B lead generation agency in India that books your sales meetings.',
+    lead: 'Flare is a B2B lead generation agency in India that does more than hand you a spreadsheet. We define who buys from you, find those people across India, start the conversation on LinkedIn and email, and our sales team books qualified meetings straight into your calendar. Lead Generation & Sales Appointments starts at ₹75,000 per month.',
     includes: ['ICP survey and interview', 'Verified decision-maker lists', 'LinkedIn and email outreach', 'Human sales team follow-up', 'Meetings booked in your calendar', 'Monthly pipeline report'],
     sections: [
       ['The problem with most lead generation', `Most founders have tried lead generation before. They bought a list, sent a few thousand emails, got a handful of replies and almost no meetings. The list was wrong, the message sounded like everyone else's, and nobody followed up when a prospect said "send me more details".
@@ -303,7 +303,8 @@ A lead is only useful when it turns into a conversation with someone who can buy
 See all three plans on the [Growth System](/growth-system/) page.`],
       ['Results', `For SlashLLM, an AI security SaaS company, we built the full outbound system from scratch. It went live in week one and produced 260+ qualified CISO-level leads in 45 days. [Read the case studies](/case-studies/).`],
       ['Who this is for', `- B2B founders who are still the main salesperson and need a steady flow of meetings
-- Companies entering a new market such as the UAE, the US or India
+- B2B companies selling across India - Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai and beyond
+- Companies entering a new market such as India, the UAE or the US
 - Teams with a good product and no in-house sales or marketing team
 
 We have run lead generation for SaaS, cybersecurity, fintech, manufacturing, construction and trade companies.`],
@@ -334,6 +335,18 @@ We test two or three message angles in every campaign and keep the one that book
 | Management | Your time every week | One review call a month |
 
 Many clients use Flare first, then hire in-house once the playbook is proven, and we hand over everything we built.`],
+      ['Pricing: published, package-first', `B2B lead generation at Flare is the Lead Generation & Sales Appointments system at **₹75,000 per month** in India. That covers the ICP work, verified lists, [LinkedIn lead generation](/linkedin-lead-generation/), email outreach, reply handling and [appointment setting](/appointment-setting/) - one connected system, not a cheap list or a spam tool.
+
+| Option | What it usually costs in India | What you get |
+| Cheap outreach tools / freelancers | ₹15,000-₹40,000/month | Volume sending, you handle replies and qualification |
+| Flare Lead Generation & Sales Appointments | ₹75,000/month | Researched accounts, human-written outreach, sales team follow-up, meetings booked |
+| Flare Full Growth System | ₹1,35,000/month | Lead generation plus ads, SEO/AEO, social, website and tech in one team |
+| In-house SDR hire | Salary plus tools, data and management time | One person, two to four months to recruit and train |
+
+No discount bundles and no revenue-share. Need the full system? See the [Full Growth System for India](/india/b2b-marketing-agency/) at ₹1,35,000/month. Buying specifically for the Indian market? Start with our [B2B lead generation company in India](/india/b2b-lead-generation-company/) page.`],
+      ['Lead generation across India, from Bengaluru', `Our team is in Bengaluru and campaigns run across India, because targeting is by role, seniority, company size and industry - not by city. A single campaign can reach heads of operations in Pune, procurement leads in Delhi NCR and founders in Hyderabad at the same time, with messages written for each segment.
+
+Proof buyers ask about first: **260+ qualified CISO-level leads in 45 days** for an AI security SaaS, and **159K+ LinkedIn impressions in 90 days** for CSG Advisory. [Read the case studies](/case-studies/), then [book a strategy call](/contact/) and we will tell you honestly whether this system fits your deal size.`],
     ],
     faqs: [
       ['How do you find and verify leads?', 'We build lists from LinkedIn Sales Navigator and B2B data providers, filter them against your ICP, and verify every email before it is used. Lists are refreshed monthly so job changes do not waste your outreach.'],
@@ -341,7 +354,8 @@ Many clients use Flare first, then hire in-house once the playbook is proven, an
       ['How many meetings a month can I expect?', 'It depends on your market size, deal value and offer. We give you an estimate after the ICP interview, based on list size and the reply rates we see in similar campaigns, and report the real number every month.'],
       ['Which countries can you target?', 'Any country where your buyers are. Most of our campaigns target India, the UAE, the wider Middle East, the US and the UK.'],
       ['Who replies to prospects?', 'Our in-house sales team. They answer questions, handle objections and book the meeting. You approve the scripts before anything goes out.'],
-      ['What does B2B lead generation cost?', 'Pricing depends on the plan, the number of markets and whether ads are included. Book a strategy call and we will send a written proposal within two working days.'],
+      ['What does B2B lead generation cost in India?', 'At Flare, Lead Generation & Sales Appointments is ₹75,000 per month in India, including ICP work, verified lists, LinkedIn and email outreach, reply handling and appointment setting. The Full Growth System, which adds ads, SEO/AEO, social and tech, is ₹1,35,000 per month. No discount bundles, no revenue-share.'],
+      ['Which Indian cities do you cover?', 'All of India. Targeting is by role, seniority, company size and industry, so Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai and every other market can be covered in one campaign.'],
     ],
     related: ['linkedin-lead-generation', 'appointment-setting', 'growth-system', 'india/b2b-lead-generation-company', 'blog/b2b-lead-generation-guide'],
   },
